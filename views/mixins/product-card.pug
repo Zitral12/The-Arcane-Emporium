@@ -1,0 +1,10 @@
+mixin productCard(p)
+  - var url = '/products/' + p.category + '/' + p.slug
+  article.card
+    span.school-strip(class='school-' + p.school)
+    a.card-image(href=url)
+      img(src=p.image || '/images/products/placeholder.svg' alt=p.name width='120' height='120' loading='lazy')
+    h3
+      a(href=url)= p.name
+    p.price #{p.price} Gems
+    a.btn(href='/payment?item=' + p.slug) Buy

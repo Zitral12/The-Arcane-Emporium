@@ -1,0 +1,20 @@
+header.navbar
+  a.logo(href='/') Arcane Emporium
+  input#nav-toggle.nav-toggle(type='checkbox' aria-label='Toggle menu')
+  label.nav-burger(for='nav-toggle') Menu
+  nav.nav-links
+    .nav-item.has-dropdown
+      a(href='/shop') Shop
+      ul.dropdown
+        each c in categories
+          li
+            a(href='/shop/' + c)= c.charAt(0).toUpperCase() + c.slice(1)
+    a(href='/sell') Sell
+    a(href='/profile#inventory') Inventory
+    a(href='/faq') Help
+  form.nav-search(action='/search' method='get')
+    input(type='search' name='q' placeholder='Search spells' aria-label='Search')
+  .nav-account
+    span.gems #{user.gems.toLocaleString()} Gems
+    a(href='/profile') Profile
+    a(href='/login') Log in

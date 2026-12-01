@@ -1,0 +1,28 @@
+extends layout
+
+block styles
+  link(rel='stylesheet' href='/css/shop.css')
+
+block content
+  section.shop
+    h1= heading
+    .filters.card
+      nav(aria-label='Categories')
+        span.filter-label Category
+        a(href='/shop') All
+        each c in categories
+          a(href='/shop/' + c)= c.charAt(0).toUpperCase() + c.slice(1)
+      nav(aria-label='Schools')
+        span.filter-label School
+        a(href='/shop') All
+        each s in schools
+          a.school-link(href='/shop/school/' + s class='school-' + s)= s.charAt(0).toUpperCase() + s.slice(1)
+    p.result-count #{items.length} #{items.length === 1 ? 'item' : 'items'}
+    if items.length
+      .grid
+        each p in items
+          +productCard(p)
+    else
+      .card.empty
+        p No items match that filter.
+        a.btn-outline(href='/shop') Clear filters
