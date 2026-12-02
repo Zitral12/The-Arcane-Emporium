@@ -8,7 +8,6 @@
 .result-count { color: var(--mist); margin: 16px 0 0; }
 .empty { margin-top: 16px; }
 
-/* Miscellaneous items belong to every school */
 .school-all { background: var(--haze); color: var(--void); }
 
 .card-image { display: block; }

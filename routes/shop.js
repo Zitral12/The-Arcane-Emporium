@@ -10,7 +10,7 @@ const shopPage = (res, { category, school }) => {
   const heading = school ? cap(school) + ' items' : category ? cap(category) : 'All Items';
   res.render('shop', {
     title: heading, heading, categories, schools,
-    // Items with school 'all' (miscellaneous) show up under every school
+  
     items: products.filter(p =>
       (!category || p.category === category) &&
       (!school || p.school === school || p.school === 'all'))
