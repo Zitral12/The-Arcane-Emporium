@@ -1,0 +1,25 @@
+extends layout
+
+block styles
+  link(rel='stylesheet' href='/css/shop.css')
+
+block content
+  nav.breadcrumb(aria-label='Breadcrumb')
+    a(href='/shop') Shop
+    |  / 
+    a(href='/shop/' + product.category)= product.category.charAt(0).toUpperCase() + product.category.slice(1)
+    |  / #{product.name}
+  section.product-detail
+    .product-image.card
+      img(src=product.image || '/images/products/placeholder.svg' alt=product.name width='240' height='240')
+    .product-info.card
+      span.school-tag(class='school-' + product.school)= product.school === 'all' ? 'All schools' : product.school
+      h1= product.name
+      p.price #{product.price} Gems
+      p= product.description
+      a.btn(href='/payment?item=' + product.slug) Buy
+  if related.length
+    h2.strip More #{product.category}
+    .grid
+      each p in related
+        +productCard(p)
