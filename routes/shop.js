@@ -2,7 +2,7 @@ const express = require('express');
 const products = require('../data/products');
 
 const router = express.Router();
-const categories = ['wearables', 'weapons', 'companions', 'consumables'];
+const categories = ['wearables', 'weapons', 'companions', 'miscellaneous'];
 const schools = ['flame', 'frost', 'storm', 'nature', 'shadow'];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -10,8 +10,10 @@ const shopPage = (res, { category, school }) => {
   const heading = school ? cap(school) + ' items' : category ? cap(category) : 'All Items';
   res.render('shop', {
     title: heading, heading, categories, schools,
+    // Items with school 'all' (miscellaneous) show up under every school
     items: products.filter(p =>
-      (!category || p.category === category) && (!school || p.school === school))
+      (!category || p.category === category) &&
+      (!school || p.school === school || p.school === 'all'))
   });
 };
 

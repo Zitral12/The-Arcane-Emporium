@@ -1,4 +1,5 @@
-// To use a real image, add: image: '/images/products/<slug>.png'
+// Miscellaneous items are not tied to a school: school is 'all'.
+// Images are found automatically: add public/images/products/<slug>.png (or .svg, .jpg, .webp).
 const products = [
   // Wearables
   { name: 'Starlight Pointed Hat', slug: 'starlight-pointed-hat', category: 'wearables', school: 'storm', price: 120, featured: true, description: 'A pointed hat stitched with tiny glowing stars.' },
@@ -18,11 +19,21 @@ const products = [
   { name: 'Ghost Cat', slug: 'ghost-cat', category: 'companions', school: 'shadow', price: 600, description: 'A cat that walks through walls and naps on bookshelves.' },
   { name: 'Living Fern Sprite', slug: 'living-fern-sprite', category: 'companions', school: 'nature', price: 450, description: 'A tiny fern spirit that grows flowers on your shoulder.' },
   { name: 'Floating Jellyfish', slug: 'floating-jellyfish', category: 'companions', school: 'storm', price: 550, description: 'A jellyfish that drifts through the air and hums.' },
-  // Consumables
-  { name: 'Healing Potion', slug: 'healing-potion', category: 'consumables', school: 'nature', price: 40, featured: true, description: 'Restores your strength after a long duel.' },
-  { name: 'Mana Tonic', slug: 'mana-tonic', category: 'consumables', school: 'storm', price: 60, description: 'A fizzy tonic that refills your magic.' },
-  { name: 'Reagent Pouch', slug: 'reagent-pouch', category: 'consumables', school: 'nature', price: 75, description: 'A pouch of herbs and powders for brewing.' },
-  { name: 'Spell Scroll', slug: 'spell-scroll', category: 'consumables', school: 'flame', price: 90, description: 'A one-use scroll with a random spell from any school.' },
-  { name: 'Treasure Map', slug: 'treasure-map', category: 'consumables', school: 'shadow', price: 150, description: 'A map to a hidden stash somewhere on campus.' }
+  // Miscellaneous (available to every school)
+  { name: 'Healing Potion', slug: 'healing-potion', category: 'miscellaneous', school: 'all', price: 40, featured: true, description: 'Restores your strength after a long duel.' },
+  { name: 'Mana Tonic', slug: 'mana-tonic', category: 'miscellaneous', school: 'all', price: 60, description: 'A fizzy tonic that refills your magic.' },
+  { name: 'Reagent Pouch', slug: 'reagent-pouch', category: 'miscellaneous', school: 'all', price: 75, description: 'A pouch of herbs and powders for brewing.' },
+  { name: 'Spell Scroll', slug: 'spell-scroll', category: 'miscellaneous', school: 'all', price: 90, description: 'A one-use scroll with a random spell from any school.' },
+  { name: 'Treasure Map', slug: 'treasure-map', category: 'miscellaneous', school: 'all', price: 150, description: 'A map to a hidden stash somewhere on campus.' }
 ];
+
+// Use an item's own image if a file named after its slug exists
+const fs = require('fs');
+const path = require('path');
+products.forEach(p => {
+  const ext = ['png', 'jpg', 'jpeg', 'webp', 'svg'].find(e =>
+    fs.existsSync(path.join(__dirname, '..', 'public', 'images', 'products', p.slug + '.' + e)));
+  if (ext) p.image = '/images/products/' + p.slug + '.' + ext;
+});
+
 module.exports = products;

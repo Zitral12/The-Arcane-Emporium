@@ -13,7 +13,7 @@ block content
     .product-image.card
       img(src=product.image || '/images/products/placeholder.svg' alt=product.name width='240' height='240')
     .product-info.card
-      span.school-tag(class='school-' + product.school)= product.school
+      span.school-tag(class='school-' + product.school)= product.school === 'all' ? 'All schools' : product.school
       h1= product.name
       p.price #{product.price} Gems
       p= product.description
