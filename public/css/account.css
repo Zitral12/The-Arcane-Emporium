@@ -1,6 +1,5 @@
-/*  I stored reusable color variables on this block to keep it consistent.
+/*  Stored reusable color variables on this block to keep it consistent.
     This will also allow our team to change colors easily.  */
-
 .account-page {
   --midnight-purple: #2B1B4D;
   --enchanted-gold: #F2B83D;
@@ -17,8 +16,7 @@
   --candle: #F8D585;
 }
 
-/*  This blocks centers the login card and maintains the team's color palette.  */
-
+/*  This centers the login card.  */
 .account-page {
     display: grid;
     place-items: center;
@@ -28,14 +26,14 @@
     font-family: 'inter', sans-serif;
 }
 
-/*  This block creates a parchment-style container for the login form.
+/*  This creates a parchment-style container for the login form.
     Limits the width and adjust padding based on the size of the screen.  */
-
 .account-page {
     box-sizing: border-box;
     width: 100%;
     max-width: 416px;
-    padding: clamp(24px, 5vw, 40px); /* clamp keeps padding between 24px and 40px. it scales with the viewport width*/
+    padding: clamp(24px, 5vw, 40px); /*  clamp keeps padding between 24px and 40px. 
+                                         it scales with the viewport width.  */
 
     background-color: var(--parchment);
     color: var(--midnight-purple);
@@ -44,4 +42,125 @@
     border-radius: 12px;
 
     box-shadow: 0 4px 16px rgba(27, 16, 51, 0.35);
+}
+
+/*  This will display Enroll and Login tabs side by side with space between them.  */
+.account-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+/*  This gives both tabs equal width and an outlined appearance.  */
+.account-tabs a {
+    flex: 1;
+    padding: 10px;
+
+    color: var(--midnight-purple);
+    background-color: transparent;
+
+    border: 1px solid var(--midnight-purple);
+    border-radius: 4px;
+
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: background-color 0.2s ease;
+}
+
+/*  hover effect.  */
+.account-tabs a:hover {
+    background-color: var(--butter);
+}
+
+/*  darkens the background of the clicked tab.  */
+.account-tabs a:active {
+    background-color: var(--candle);
+}
+
+/*  Highlights currently selected page.  */
+.account-tabs a[aria-current='page'] {
+    background-color: var(--enchanted-gold);
+    border-color: var(--enchanted-gold);
+    color: var(--midnight-purple);
+}
+
+/*  This uses the team's font and also centers the heading within the card.  */
+.account-card h1 {
+    margin: 0;
+    color: var(--midnight-purple);
+
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/*  This styles the instructions with a softer text color
+    to distinguish them from the main heading.  */
+.account-hint {
+    margin: 8px 0 24px;
+
+    color: var(--smoke);
+
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/*  This will stack the form elements vertically with 
+    consistent spacing between them.  */
+.account-form {
+    display: grid;
+    gap: 18px;
+}
+
+/*  Group each label with its corresponding input and 
+    allow fields to shrink on smaller screens.  */
+.account-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+/*  Make input labels readable.  */
+.account-field label {
+    color: var(--midnight-purple);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/*  Create consistent sized input fields using team's input colors.  */
+.account-field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+
+    background-color: var(--starlight);
+    color: var(--midnight-purple);
+
+    border: 1px solid var(--moon-haze);
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    transition: border-color 0.2s ease;
+                box-shadow: 0.2s ease;
+}
+
+/*  Distinguish placegolder text from user-entered text.  */
+.account-field input::placeholder {
+    color: var(--smoke);
+}
+
+/*  Highlight the selected input field to help user 
+    identify where they are typing.  */
+.account-field input:focus {
+    outline: none;
+    border-color: var(--arcane-teal);
+    box-shadow: 0 0 0 3px rgba(63, 208, 201, 0.3);
 }
