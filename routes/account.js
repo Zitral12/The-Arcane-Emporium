@@ -1,8 +1,17 @@
+// Import Express and initialize the account router.
 const express = require('express');
 const router = express.Router();
 
+// Display the login page when requested.
 router.get('/login', (req, res) => {
-  res.render('login', { title: 'Log in' });
+    res.render('login', { title: 'Log in' });
 });
 
+// Simulate a successful login by redirecting
+// the user to their wizard profile.
+router.post('/login', (req, res) => {
+    res.redirect(303, '/profile');
+});
+
+// Export account routes for use in server.js.
 module.exports = router;
