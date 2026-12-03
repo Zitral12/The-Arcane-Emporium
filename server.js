@@ -18,10 +18,11 @@ app.get('/', (req, res) => res.redirect('/shop'));
 
 // YOUR routes
 app.use(require('./routes/shop'));
+app.use(require('./routes/account'));
 
 // Placeholders for the other people's pages, so navbar links do not 404.
 // Delete these when the real routes arrive.
-['payment', 'profile', 'login', 'register', 'sell', 'faq', 'about', 'contact', 'search']
+['payment', 'profile', 'register', 'sell', 'faq', 'about', 'contact', 'search']
   .forEach(page => app.get('/' + page, (req, res) =>
     res.send('<p style="font-family:sans-serif;padding:24px">The ' + page + ' page is someone else\'s part. <a href="/shop">Back to shop</a></p>')));
 
