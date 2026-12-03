@@ -10,7 +10,8 @@ block content
         a(href='/register') Enroll
         a(href='/login' aria-current='page') Log in
 
-      h1#login-title Academy Login
+      //- Separate the first letter to apply Logo
+      h1#login-title #[span.magic-letter A]cademy Login
       p.account-hint Use a sample email and password to preview your wizard profile.
 
       form.account-form(action='/login' method='post')

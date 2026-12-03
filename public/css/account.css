@@ -241,3 +241,30 @@
         font-size: 14px;
     }
 }
+
+/*  Display Wizard101 logo behind the first letter of Academy Login*/
+.magic-letter {
+    position: relative;
+    display: inline-block;
+}
+
+/* Position the logo slightly above and to
+   the left of the letter A. */
+.magic-letter::before {
+    content: "";
+    position: absolute;
+
+    width: 68px;
+    height: 68px;
+
+    top: -34px;
+    left: -45px;
+
+    background-image: url('/images/products/W101 Logo.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
