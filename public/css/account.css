@@ -1,0 +1,47 @@
+/*  I stored reusable color variables on this block to keep it consistent.
+    This will also allow our team to change colors easily.  */
+
+.account-page {
+  --midnight-purple: #2B1B4D;
+  --enchanted-gold: #F2B83D;
+  --arcane-teal: #3FD0C9;
+  --parchment: #FCEFCF;
+  --void-ink: #1B1033;
+  --dusk-grey: #3A2D5C;
+  --smoke: #6E6488;
+  --moon-haze: #C9C4DA;
+  --starlight: #F4F0FA;
+  --sunbeam: #F5C65E;
+  --amber: #C98F1C;
+  --butter: #FAE3AB;
+  --candle: #F8D585;
+}
+
+/*  This blocks centers the login card and maintains the team's color palette.  */
+
+.account-page {
+    display: grid;
+    place-items: center;
+    min-height: 70vh;
+    padding: 40px 16px;
+    background-color: var(--midnight-purple);
+    font-family: 'inter', sans-serif;
+}
+
+/*  This block creates a parchment-style container for the login form.
+    Limits the width and adjust padding based on the size of the screen.  */
+
+.account-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 416px;
+    padding: clamp(24px, 5vw, 40px); /* clamp keeps padding between 24px and 40px. it scales with the viewport width*/
+
+    background-color: var(--parchment);
+    color: var(--midnight-purple);
+
+    border: 1px solid var(--enchanted-gold);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 16px rgba(27, 16, 51, 0.35);
+}
