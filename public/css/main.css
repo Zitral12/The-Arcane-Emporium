@@ -1,3 +1,4 @@
+
 :root {
   --gold: #F2B83D;
   --purple: #2B1B4D;
@@ -37,7 +38,6 @@ body {
   font-family: var(--body);
   line-height: 1.5;
 }
-
 
 h1,
 h2,
@@ -97,7 +97,6 @@ input:focus-visible {
   background: var(--dusk);
 }
 
-
 .logo {
   display: flex;
   align-items: center;
@@ -121,18 +120,45 @@ input:focus-visible {
 
 .nav-links {
   display: flex;
-  gap: 4px;
-}
-
-.nav-links>a,
-.nav-item>a {
-  display: block;
-  padding: 6px 12px;
-  border-radius: var(--radius);
+  align-items: center;
+  gap: 8px;
 }
 
 .nav-item {
   position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.shop-menu {
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links > a,
+.nav-item > a,
+.shop-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--parchment);
+  white-space: nowrap;
+
+  cursor: pointer; /*be default summary element didn't use anchor tag to fix from pug changes*/
+}
+
+.navbar .nav-links > a:hover,
+.shop-menu > summary:hover {
+  background: var(--dusk);
+  color: var(--gold);
 }
 
 .dropdown {
@@ -381,16 +407,17 @@ input:focus-visible {
     width: 100%;
   }
 
-  .nav-toggle:checked~.nav-links {
+  .nav-toggle:checked ~ .nav-links {
     display: flex;
     flex-direction: column;
   }
 
-  .nav-toggle:checked~.nav-search {
+  .nav-toggle:checked ~ .nav-search {
     display: block;
+    margin-left: auto;
   }
 
-  .nav-toggle:checked~.nav-account {
+  .nav-toggle:checked ~ .nav-account {
     display: flex;
   }
 
@@ -404,6 +431,4 @@ input:focus-visible {
   .product-detail {
     grid-template-columns: 1fr;
   }
-
-
 }
