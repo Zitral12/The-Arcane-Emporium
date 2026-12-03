@@ -164,3 +164,80 @@
     border-color: var(--arcane-teal);
     box-shadow: 0 0 0 3px rgba(63, 208, 201, 0.3);
 }
+
+/*  Create a login button that matches the input dimensions 
+    and our team's color palette.  */
+.account-form button {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    margin-top: 4px;
+
+    background-color: var(--enchanted-gold);
+    color: var(--midnight-purple);
+
+    border: none;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/*  Lightens the button when user hovers over it.  */
+.account-form button:hover {
+    background-color: var(--sunbeam);
+}
+
+/*  Darkens the button when the user presses the button.  */
+.account-form button:active {
+    background-color: var(--amber);
+}
+
+/*  Display a focus ring for the keyboard navigation.  */
+.account-form button:focus-visible {
+    outline: 2px solid var(--parchment);
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px var(--arcane-teal);
+}
+
+/*  Indicates that button is temporarily unavailable.  */
+.account-form button:disabled {
+    background-color: var(--dusk-grey);
+    color: var(--smoke);
+    cursor: not-allowed;
+}
+
+/*  Helps identify which navigation tab is currently focused.  */
+.account-tabs a:focus-visible {
+    outline: 2px solid var(--midnight-purple);
+    outline-offset: 3px;
+}
+
+/*  Adjust spacing and typography for smaller screens to keep
+    the login for readable and accessible.  */
+@media (max-width: 480px) {
+
+    /*  Reduce outer spacing for mobile.  */
+    .account-page {
+        padding: 24px 16px;
+    }
+
+    /*  Reduce card padding to give inputs more room.  */
+    .account-card {
+        padding: 24px;
+    }
+
+    /*  Scale down the heading for smaller screens.  */
+    .account-card h1 {
+        font-size: 1.6rem;
+    }
+
+    /*  Reduce tab text size to fit smaller displays.  */
+    .account-tabs a {
+        font-size: 14px;
+    }
+}
