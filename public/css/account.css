@@ -28,7 +28,7 @@
 
 /*  This creates a parchment-style container for the login form.
     Limits the width and adjust padding based on the size of the screen.  */
-.account-page {
+.account-card {
     box-sizing: border-box;
     width: 100%;
     max-width: 416px;
@@ -148,8 +148,8 @@
     font-family: inherit;
     font-size: 16px;
 
-    transition: border-color 0.2s ease;
-                box-shadow: 0.2s ease;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 /*  Distinguish placegolder text from user-entered text.  */
