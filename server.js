@@ -20,7 +20,7 @@ app.get('/', (req, res) => {
     wearables: '/images/products/starlight-pointed-hat.svg',
     weapons: '/images/products/oakheart-wand.svg',
     companions: '/images/products/baby-ember-dragon.svg',
-    miscellaneous: '/images/products/healing-potion.svg'
+    consumables: '/images/products/healing-potion.svg'
   };
 
   const featured = products.filter(product => product.featured);
@@ -28,16 +28,17 @@ app.get('/', (req, res) => {
   res.render('home', {
     title: 'Home',
     categoryImages,
-    featured, });
+    featured
+  });
 });
-
 
 // YOUR routes
 app.use(require('./routes/shop'));
+app.use(require('./routes/profile'));
 
 // Placeholders for the other people's pages, so navbar links do not 404.
 // Delete these when the real routes arrive.
-['payment', 'profile', 'login', 'register', 'sell', 'faq', 'about', 'contact', 'search']
+['payment', 'login', 'register', 'sell', 'faq', 'about', 'contact', 'search']
   .forEach(page => app.get('/' + page, (req, res) =>
     res.send('<p style="font-family:sans-serif;padding:24px">The ' + page + ' page is someone else\'s part. <a href="/shop">Back to shop</a></p>')));
 
