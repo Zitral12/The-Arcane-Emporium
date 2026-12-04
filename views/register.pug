@@ -39,5 +39,19 @@ block content
           label(for='confirm-password') Confirm Password
           input#confirm-password(type='password' name='confirmPassword' placeholder='Confirm your password' required)
 
+        //- Allow users to select one school of magic.
+        fieldset.school-selection
+          legend Choose Your School
+
+          //- Store the available schools in an array.
+          - const schools = ['Flame', 'Frost', 'Storm', 'Nature', 'Shadow']
+
+          //- Generate a radio button for each school.
+          .school-options
+            each school in schools
+              label.school-option
+                input(type='radio' name='school' value=school required)
+                span(class='magic-' + school.toLowerCase())= school
+
         //- Submit the registration form.
         button(type='submit') Enroll

@@ -268,3 +268,115 @@
     mix-blend-mode: multiply;
     pointer-events: none;
 }
+
+/* Remove default fieldset styling and prepare
+   the school selection section. */
+
+.school-selection {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+/* Style the school selection heading. */
+
+.school-selection legend {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--midnight-purple);
+}
+
+/* Arrange school options horizontally and allow
+   them to wrap on smaller screens. */
+
+.school-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Make each school option clickable. */
+
+.school-option {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Visually hide the default radio buttons while
+   preserving their functionality and accessibility. */
+
+.school-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Display each school as a circular selection button. */
+
+.school-option span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 56px;
+    height: 56px;
+
+    border-radius: 50%;
+    border: 2px solid transparent;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--void-ink);
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Apply each school's designated color
+   using the shared variables from main.css. */
+
+.magic-flame {
+    background-color: var(--flame);
+}
+
+.magic-frost {
+    background-color: var(--frost);
+}
+
+.magic-storm {
+    background-color: var(--storm);
+}
+
+.magic-nature {
+    background-color: var(--nature);
+}
+
+.school-option .magic-shadow {
+    background-color: var(--shadow-school);
+    color: white;
+}
+
+/* Slightly enlarge a school when hovered over. */
+
+.school-option:hover span {
+    transform: scale(1.1);
+}
+
+/* Highlight the user's selected school with
+   a purple border and golden glow. */
+
+.school-option input:checked + span {
+    border-color: var(--midnight-purple);
+    box-shadow: 0 0 10px var(--enchanted-gold);
+    transform: scale(1.1);
+}
+
+/* Display a focus indicator for keyboard users. */
+
+.school-option input:focus-visible + span {
+    outline: 2px solid var(--midnight-purple);
+    outline-offset: 4px;
+}
