@@ -13,5 +13,14 @@ router.post('/login', (req, res) => {
     res.redirect(303, '/profile');
 });
 
+// Display the registration page when users
+// select the Enroll tab.
+
+router.get('/register', (req, res) => {
+    res.render('register', {
+        title: 'Enroll at the Academy'
+    });
+});
+
 // Export account routes for use in server.js.
 module.exports = router;
