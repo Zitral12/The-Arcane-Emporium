@@ -1,0 +1,382 @@
+/*  Stored reusable color variables on this block to keep it consistent.
+    This will also allow our team to change colors easily.  */
+.account-page {
+  --midnight-purple: #2B1B4D;
+  --enchanted-gold: #F2B83D;
+  --arcane-teal: #3FD0C9;
+  --parchment: #FCEFCF;
+  --void-ink: #1B1033;
+  --dusk-grey: #3A2D5C;
+  --smoke: #6E6488;
+  --moon-haze: #C9C4DA;
+  --starlight: #F4F0FA;
+  --sunbeam: #F5C65E;
+  --amber: #C98F1C;
+  --butter: #FAE3AB;
+  --candle: #F8D585;
+}
+
+/*  This centers the login card.  */
+.account-page {
+    display: grid;
+    place-items: center;
+    min-height: 70vh;
+    padding: 40px 16px;
+    background-color: var(--midnight-purple);
+    font-family: 'inter', sans-serif;
+}
+
+/*  This creates a parchment-style container for the login form.
+    Limits the width and adjust padding based on the size of the screen.  */
+.account-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 416px;
+    padding: clamp(24px, 5vw, 40px); /*  clamp keeps padding between 24px and 40px. 
+                                         it scales with the viewport width.  */
+
+    background-color: var(--parchment);
+    color: var(--midnight-purple);
+
+    border: 1px solid var(--enchanted-gold);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 16px rgba(27, 16, 51, 0.35);
+}
+
+/*  This will display Enroll and Login tabs side by side with space between them.  */
+.account-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+/*  This gives both tabs equal width and an outlined appearance.  */
+.account-tabs a {
+    flex: 1;
+    padding: 10px;
+
+    color: var(--midnight-purple);
+    background-color: transparent;
+
+    border: 1px solid var(--midnight-purple);
+    border-radius: 4px;
+
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: background-color 0.2s ease;
+}
+
+/*  hover effect.  */
+.account-tabs a:hover {
+    background-color: var(--butter);
+}
+
+/*  darkens the background of the clicked tab.  */
+.account-tabs a:active {
+    background-color: var(--candle);
+}
+
+/*  Highlights currently selected page.  */
+.account-tabs a[aria-current='page'] {
+    background-color: var(--enchanted-gold);
+    border-color: var(--enchanted-gold);
+    color: var(--midnight-purple);
+}
+
+/*  This uses the team's font and also centers the heading within the card.  */
+.account-card h1 {
+    margin: 0;
+    color: var(--midnight-purple);
+
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/*  This styles the instructions with a softer text color
+    to distinguish them from the main heading.  */
+.account-hint {
+    margin: 8px 0 24px;
+
+    color: var(--smoke);
+
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/*  This will stack the form elements vertically with 
+    consistent spacing between them.  */
+.account-form {
+    display: grid;
+    gap: 18px;
+}
+
+/*  Group each label with its corresponding input and 
+    allow fields to shrink on smaller screens.  */
+.account-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+/*  Make input labels readable.  */
+.account-field label {
+    color: var(--midnight-purple);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/*  Create consistent sized input fields using team's input colors.  */
+.account-field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+
+    background-color: var(--starlight);
+    color: var(--midnight-purple);
+
+    border: 1px solid var(--moon-haze);
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/*  Distinguish placegolder text from user-entered text.  */
+.account-field input::placeholder {
+    color: var(--smoke);
+}
+
+/*  Highlight the selected input field to help user 
+    identify where they are typing.  */
+.account-field input:focus {
+    outline: none;
+    border-color: var(--arcane-teal);
+    box-shadow: 0 0 0 3px rgba(63, 208, 201, 0.3);
+}
+
+/*  Create a login button that matches the input dimensions 
+    and our team's color palette.  */
+.account-form button {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    margin-top: 4px;
+
+    background-color: var(--enchanted-gold);
+    color: var(--midnight-purple);
+
+    border: none;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/*  Lightens the button when user hovers over it.  */
+.account-form button:hover {
+    background-color: var(--sunbeam);
+}
+
+/*  Darkens the button when the user presses the button.  */
+.account-form button:active {
+    background-color: var(--amber);
+}
+
+/*  Display a focus ring for the keyboard navigation.  */
+.account-form button:focus-visible {
+    outline: 2px solid var(--parchment);
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px var(--arcane-teal);
+}
+
+/*  Indicates that button is temporarily unavailable.  */
+.account-form button:disabled {
+    background-color: var(--dusk-grey);
+    color: var(--smoke);
+    cursor: not-allowed;
+}
+
+/*  Helps identify which navigation tab is currently focused.  */
+.account-tabs a:focus-visible {
+    outline: 2px solid var(--midnight-purple);
+    outline-offset: 3px;
+}
+
+/*  Adjust spacing and typography for smaller screens to keep
+    the login for readable and accessible.  */
+@media (max-width: 480px) {
+
+    /*  Reduce outer spacing for mobile.  */
+    .account-page {
+        padding: 24px 16px;
+    }
+
+    /*  Reduce card padding to give inputs more room.  */
+    .account-card {
+        padding: 24px;
+    }
+
+    /*  Scale down the heading for smaller screens.  */
+    .account-card h1 {
+        font-size: 1.6rem;
+    }
+
+    /*  Reduce tab text size to fit smaller displays.  */
+    .account-tabs a {
+        font-size: 14px;
+    }
+}
+
+/*  Display Wizard101 logo behind the first letter of Academy Login*/
+.magic-letter {
+    position: relative;
+    display: inline-block;
+}
+
+/* Position the logo slightly above and to
+   the left of the letter A. */
+.magic-letter::before {
+    content: "";
+    position: absolute;
+
+    width: 68px;
+    height: 68px;
+
+    top: -34px;
+    left: -45px;
+
+    background-image: url('/images/products/W101 Logo.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+/* Remove default fieldset styling and prepare
+   the school selection section. */
+
+.school-selection {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+/* Style the school selection heading. */
+
+.school-selection legend {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--midnight-purple);
+}
+
+/* Arrange school options horizontally and allow
+   them to wrap on smaller screens. */
+
+.school-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Make each school option clickable. */
+
+.school-option {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Visually hide the default radio buttons while
+   preserving their functionality and accessibility. */
+
+.school-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Display each school as a circular selection button. */
+
+.school-option span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 56px;
+    height: 56px;
+
+    border-radius: 50%;
+    border: 2px solid transparent;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--void-ink);
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Apply each school's designated color
+   using the shared variables from main.css. */
+
+.magic-flame {
+    background-color: var(--flame);
+}
+
+.magic-frost {
+    background-color: var(--frost);
+}
+
+.magic-storm {
+    background-color: var(--storm);
+}
+
+.magic-nature {
+    background-color: var(--nature);
+}
+
+.school-option .magic-shadow {
+    background-color: var(--shadow-school);
+    color: white;
+}
+
+/* Slightly enlarge a school when hovered over. */
+
+.school-option:hover span {
+    transform: scale(1.1);
+}
+
+/* Highlight the user's selected school with
+   a purple border and golden glow. */
+
+.school-option input:checked + span {
+    border-color: var(--midnight-purple);
+    box-shadow: 0 0 10px var(--enchanted-gold);
+    transform: scale(1.1);
+}
+
+/* Display a focus indicator for keyboard users. */
+
+.school-option input:focus-visible + span {
+    outline: 2px solid var(--midnight-purple);
+    outline-offset: 4px;
+}

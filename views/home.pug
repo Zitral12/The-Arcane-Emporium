@@ -1,0 +1,54 @@
+extends layout
+
+block styles
+  link(rel='stylesheet' href='/css/shop.css')
+  link(rel='stylesheet' href='/css/home.css')
+
+block content
+  section.home-hero
+    img.hero-logo(
+      src='/images/products/w101.png'
+      alt=''
+      width='100'
+      height='100'
+    )
+    p.eyebrow The Academy Marketplace
+    h1 Welcome to the Arcane Emporium
+    p.hero-description
+      | Discover enchanted gear, powerful spells, and magical
+      | companions for your next adventure.
+    .hero-actions
+      a.btn(href='/shop') Explore the Shop
+      a.hero-secondary(href='/profile') Sign up
+
+  section.home-section(aria-labelledby='category-heading')
+    .section-heading
+      h2#category-heading Shop by Category
+      a(href='/shop') View all items
+
+    .category-grid
+      each category in categories
+        a.category-card(href='/shop/' + category)
+          img(
+            src=categoryImages[category]
+            alt=''
+            width='100'
+            height='100'
+            loading='lazy'
+          )
+          h3= category.charAt(0).toUpperCase() + category.slice(1)
+          span Explore collection
+
+  section.home-section(aria-labelledby='featured-heading')
+    .section-heading
+      h2#featured-heading Featured Items
+      a(href='/shop') View all items
+
+    .grid
+      each p in featured
+        +productCard(p)
+
+  section.home-cta
+    h2 Your Magical Adventure Awaits
+    p Manage your inventory and discover your next favorite spell.
+    a.btn(href='/profile') View My Profile

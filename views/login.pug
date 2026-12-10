@@ -1,0 +1,26 @@
+extends layout
+
+block styles
+  link(rel='stylesheet' href='/css/account.css')
+
+block content
+  .account-page
+    section.account-card(aria-labelledby='login-title')
+      nav.account-tabs(aria-label='Account options')
+        a(href='/register') Enroll
+        a(href='/login' aria-current='page') Log in
+
+      //- Separate the first letter to apply Logo
+      h1#login-title #[span.magic-letter A]cademy Login
+      p.account-hint Use a sample email and password to preview your wizard profile.
+
+      form.account-form(action='/login' method='post')
+        .account-field
+          label(for='email') Email address
+          input#email(type='email' name='email' placeholder='wizard@example.com' required)
+
+        .account-field
+          label(for='password') Password
+          input#password(type='password' name='password' placeholder='Enter your password' required)
+
+        button(type='submit') Log in
