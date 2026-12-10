@@ -36,6 +36,7 @@ app.get('/', (req, res) => {
 app.use(require('./routes/shop'));
 app.use(require('./routes/account'));
 app.use(require('./routes/home'));
+app.use(require('./routes/search'));
 
 // Placeholders for the other people's pages, so navbar links do not 404.
 // Delete these when the real routes arrive.

@@ -1,0 +1,49 @@
+//- Search page: search bar on top, filters on the left, results on the right
+extends layout
+
+block styles
+  link(rel='stylesheet' href='/css/shop.css')
+  link(rel='stylesheet' href='/css/search.css')
+
+block content
+  section.search
+    h1 Search
+    //- The search form. The filters below point to it with form='search-form',
+    //- so they count as part of it even though they sit outside it.
+    form#search-form(action='/search' method='get')
+      .search-bar.card
+        input(type='search' name='q' value=q placeholder='Search the spell book...' aria-label='Search the spell book')
+        button.btn(type='submit') Search
+    .search-layout
+      aside.filters.card
+        h2 Filters
+        each s in schools
+          label.check
+            input(type='checkbox' name='school' value=s form='search-form' checked=selectedSchools.includes(s))
+            |  #{s.charAt(0).toUpperCase() + s.slice(1)}
+        label(for='category') Category
+        select#category(name='category' form='search-form')
+          option(value='') All
+          each c in categories
+            option(value=c selected=(category === c))= c.charAt(0).toUpperCase() + c.slice(1)
+        label(for='maxPrice') Price: 0 - #{maxPrice} Gems
+        input#maxPrice(type='number' name='maxPrice' form='search-form' min='1' max='800' value=maxPrice)
+        button.btn-outline(type='submit' form='search-form') Apply filters
+      section.results
+        p.result-count #{results.length} #{results.length === 1 ? 'result' : 'results'}
+        each p in results
+          - var url = '/products/' + p.category + '/' + p.slug
+          //- One row per result. Its Add to cart form is separate from the search form.
+          article.result-row.card
+            a.thumb(href=url)
+              img(src=p.image || '/images/products/placeholder.svg' alt=p.name width='56' height='56')
+            p.result-info
+              a(href=url)= p.name
+              |  | #{p.school === 'all' ? 'All schools' : p.school.charAt(0).toUpperCase() + p.school.slice(1)} | #{p.price} Gems
+            form.add-form(action='/payment/add' method='post')
+              input(type='hidden' name='item' value=p.slug)
+              button.btn(type='submit') Add to cart
+        if !results.length
+          .card.empty
+            p Nothing matched. Try a different word or clear the filters.
+            a.btn-outline(href='/shop') Browse the shop
