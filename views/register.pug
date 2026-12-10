@@ -1,0 +1,57 @@
+extends layout
+
+//- Reuse the existing account stylesheet.
+block styles
+  link(rel='stylesheet' href='/css/account.css')
+
+block content
+  .account-page
+    section.account-card(aria-labelledby='register-title')
+
+      //- Allow users to switch between registration and login.
+      nav.account-tabs(aria-label='Account options')
+        a(href='/register' aria-current='page') Enroll
+        a(href='/login') Log in
+
+      //- Display the registration heading.
+      h1#register-title Enroll at the Academy
+
+      //- Collect the information needed to create a wizard.
+      form.account-form(action='/register' method='post')
+
+        //- Wizard username.
+        .account-field
+          label(for='wizard-name') Wizard Name
+          input#wizard-name(type='text' name='wizardName' placeholder='Enter your wizard name' required)
+
+        //- Email address.
+        .account-field
+          label(for='email') Email Address
+          input#email(type='email' name='email' placeholder='wizard@example.com' required)
+
+        //- Password creation.
+        .account-field
+          label(for='password') Password
+          input#password(type='password' name='password' placeholder='Enter your password' required)
+
+        //- Allow users to confirm their password.
+        .account-field
+          label(for='confirm-password') Confirm Password
+          input#confirm-password(type='password' name='confirmPassword' placeholder='Confirm your password' required)
+
+        //- Allow users to select one school of magic.
+        fieldset.school-selection
+          legend Choose Your School
+
+          //- Store the available schools in an array.
+          - const schools = ['Flame', 'Frost', 'Storm', 'Nature', 'Shadow']
+
+          //- Generate a radio button for each school.
+          .school-options
+            each school in schools
+              label.school-option
+                input(type='radio' name='school' value=school required)
+                span(class='magic-' + school.toLowerCase())= school
+
+        //- Submit the registration form.
+        button(type='submit') Enroll
