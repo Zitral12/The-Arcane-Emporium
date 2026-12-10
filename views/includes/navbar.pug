@@ -1,26 +1,42 @@
+
 header.navbar
   a.logo(href='/')
-    img(src='/images/products/w101.png' alt='Arcane Emporium Icon Navbar')
+    img(src='/images/products/w101.png' alt='')
     span Arcane Emporium
 
-  input#nav-toggle.nav-toggle(type='checkbox' aria-label='Toggle menu')
-  label.nav-burger(for='nav-toggle') Menu
+  input#nav-toggle.nav-toggle(
+    type='checkbox'
+    aria-label='Toggle navigation menu'
+    aria-controls='primary-navigation nav-search nav-account'
+  )
 
-  nav.nav-links
+  label.nav-burger(for='nav-toggle')
+    span.burger-icon(aria-hidden='true')
+      span
+      span
+      span
+    span Menu
+
+  nav#primary-navigation.nav-links(aria-label='Main navigation')
     .nav-item.has-dropdown
-      a(href='/shop') Shop
-      ul.dropdown
-        each c in categories
+      details.shop-menu
+        summary Shop
+        ul.dropdown
+          li.dropdown-heading Shop categories
           li
-            a(href='/shop/' + c)= c.charAt(0).toUpperCase() + c.slice(1)
+            a(href='/shop') All items
+          each c in categories
+            li
+              a(href='/shop/' + c)= c.charAt(0).toUpperCase() + c.slice(1)
+
     a(href='/sell') Sell
     a(href='/profile#inventory') Inventory
     a(href='/faq') Help
 
-  form.nav-search(action='/search' method='get')
-    input(type='search' name='q' placeholder='Search spells' aria-label='Search')
+  form#nav-search.nav-search(action='/search' method='get' role='search')
+    input(type='search' name='q' placeholder='Search spells' aria-label='Search spells')
 
-  .nav-account
+  #nav-account.nav-account
     span.gems #{user.gems.toLocaleString()} Gems
     a(href='/profile') Profile
     a(href='/login') Log in

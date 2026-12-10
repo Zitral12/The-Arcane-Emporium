@@ -1,0 +1,43 @@
+extends layout
+
+block content
+  link(rel='stylesheet' href='/css/profile.css')
+
+  main.profile-page
+    h1 My Profile
+
+    section.profile-header
+      .profile-avatar
+        img(src='/images/products/w101.png' alt='Profile Avatar' width='100' height='100')
+      .profile-information
+        h2= user.name || 'Adventurer'
+        p Emporium Member
+        p.gem-balance #{user.gems} Gems
+
+    nav.profile-navigation
+      a(href='#orders') Order History
+      a(href='#wishlist') Wishlist
+      a(href='#inventory') Inventory
+      a(href='#settings') Account Settings
+
+    section.profile-section#orders
+      h2 Order History
+      p Your previous purchases will appear here.
+
+    section.profile-section#wishlist
+      h2 Wishlist
+      p You have no saved items.
+      a(href='/shop') Browse Items
+
+    section.profile-section#inventory
+      h2 Inventory
+      p Your acquired magical items will appear here.
+
+    section.profile-section#settings
+      h2 Account Settings
+      p Username: #{user.name || 'Adventurer'}
+      p Email: #{user.email || 'Not provided'}
+
+    .profile-actions
+      a(href='/shop') Continue Shopping
+      a(href='/login') Log In
