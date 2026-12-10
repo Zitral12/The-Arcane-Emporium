@@ -34,7 +34,7 @@ app.get('/', (req, res) => {
 
 // YOUR routes
 app.use(require('./routes/shop'));
-app.use(require('./routes/profile'));
+app.use(require('./routes/account'));
 app.use(require('./routes/home'));
 
 // Placeholders for the other people's pages, so navbar links do not 404.
