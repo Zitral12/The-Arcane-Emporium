@@ -1,1 +1,1 @@
-module.exports = { name: 'WizardName', gems: 1250 };
+module.exports = { name: 'DUMMY NAME', gems: 676767 };
