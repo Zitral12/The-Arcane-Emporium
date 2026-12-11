@@ -4,6 +4,8 @@ const user = require('./data/user');
 const products = require('./data/products');
 
 const app = express();
+// Allow Express to read data submitted through HTML forms
+app.use(express.urlencoded({ extended: false }));
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
 

@@ -14,6 +14,7 @@
   --amber: #C98F1C;
   --butter: #FAE3AB;
   --candle: #F8D585;
+  --hex-red: #e53835;
 }
 
 /*  This centers the login card.  */
@@ -379,4 +380,18 @@
 .school-option input:focus-visible + span {
     outline: 2px solid var(--midnight-purple);
     outline-offset: 4px;
+}
+
+.account-error {
+    color: var(--void-ink);
+    background-color: var(--starlight);
+    border-left: 4px solid var(--hex-red);
+
+    padding: 10px;
+    margin: 16px 0;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 4px;
 }
