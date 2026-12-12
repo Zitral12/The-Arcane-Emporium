@@ -121,16 +121,24 @@
 
     box-shadow: var(--card-shadow);
     overflow: hidden;
+
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 /* Make the entire question area clickable. */
 .faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
     padding: 20px 24px;
 
     font-size: 1rem;
     font-weight: 600;
 
     cursor: pointer;
+    list-style: none;
 }
 
 /* Add spacing and improve answer readability. */
@@ -140,4 +148,47 @@
 
     color: var(--dusk);
     line-height: 1.6;
+}
+
+/* Add a golden glow when hovering over a question. */
+.faq-item:hover {
+    border-color: var(--sunbeam);
+    box-shadow: 0 0 16px rgba(242, 184, 61, 0.4);
+}
+
+/* Remove the default arrow in Safari. */
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Display a plus sign when the question is closed. */
+.faq-item summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--purple);
+    flex-shrink: 0;
+}
+
+/* Change the plus sign to a minus when opened. */
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+/* Highlight the question and separate it
+   from the answer when expanded. */
+.faq-item[open] summary {
+    background-color: var(--butter);
+    border-bottom: 1px solid var(--gold);
+}
+
+/* Add spacing between the divider and answer. */
+.faq-item[open] p {
+    padding-top: 16px;
+}
+
+/* Help keyboard users identify the selected question. */
+.faq-item summary:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: -5px;
 }
