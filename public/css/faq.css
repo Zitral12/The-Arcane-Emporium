@@ -1,0 +1,143 @@
+/* Center the FAQ page and limits its width to make readability better */
+.faq-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Style the main heading */
+.faq-page h1 {
+    color: var(--gold);
+    font-family: var(--heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+/* Position the professor and dialogue box */
+.professor-section {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 48px;
+}
+
+/* Create a circular gold frame around the prof */
+.professor-portrait {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 220px;
+    height: 220px;
+    flex-shrink: 0;
+
+    background-color: var(--void);
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(242, 184, 61, 0.3);
+}
+
+/* Resize professor while keeping his original proportions */
+.professor-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Create parchment-style dialoge box */
+.professor-dialogue {
+    flex: 1;
+    position: relative;
+
+    background-color: var(--parchment);
+    color: var(--purple);
+
+    padding: 28px 32px;
+
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+
+    box-shadow: var(--card-shadow);
+}
+
+/* Style the professor's greeting */
+.professor-dialogue h2 {
+    color: var(--purple);
+    font-size: 1.5rem;
+    margin: 0 0 12px;
+}
+
+/* make the prof message easy to read */
+.professor-dialogue p {
+    color: var(--dusk);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Create a small pointer facing the prof */
+.professor-dialogue::before {
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    left: -10px;
+
+    width: 16px;
+    height: 16px;
+
+    background-color: var(--parchment);
+
+    border-left: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+
+    transform: translateY(-50%) rotate(45deg);
+}
+
+/* Arrange FAQ cards vertically with consistent spacing. */
+.faq-list {
+    display: grid;
+    gap: 16px;
+}
+
+/* Style the FAQ section heading. */
+.faq-list h2 {
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* Give each question a parchment background
+   matching the professor's dialogue box. */
+.faq-item {
+    background-color: var(--parchment);
+    color: var(--purple);
+
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+/* Make the entire question area clickable. */
+.faq-item summary {
+    padding: 20px 24px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* Add spacing and improve answer readability. */
+.faq-item p {
+    margin: 0;
+    padding: 0 24px 20px;
+
+    color: var(--dusk);
+    line-height: 1.6;
+}
