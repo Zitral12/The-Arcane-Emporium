@@ -1,20 +1,20 @@
-//Shared footer displayed across all website page
+//- Shared footer displayed across all website page
 footer.footer
 
-  // Group footer sections for Layout and spacing.
+  //- Group footer sections for Layout and spacing.
   .footer-container
 
-    // Display the store logo and link back to the homepage
+    //- Display the store logo and link back to the homepage
     a.footer-brand(href='/')
       img.footer-logo(src='/images/products/w101.png' alt='' width='40' height='40')
       span Arcane Emporium
 
-    // Provides quick access to important website pages.
+    //- Provides quick access to important website pages.
     nav.footer-links(aria-label='Footer navigation')
       a(href='/about') About
       a(href="/faq") FAQ 
       a(href="/contact") Contact 
       a(href="/login") Login 
 
-    // Automatically display the current copyright year
+    //- Automatically display the current copyright year
     p.footer-copyright © #{new Date().getFullYear()} Arcane Tavern
