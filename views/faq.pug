@@ -1,0 +1,26 @@
+extends layout 
+
+// Load the FAQ stylesheet
+block styles
+    link(rel="stylesheet", href="/css/faq.css")
+
+block content
+    section.faq-page 
+
+        //- Display the main FAQ heading
+        h1 Ask the Professor
+
+        //- Introduce the professor and welcome visitors
+        .professor-section 
+
+            //- Reserve space for the professor's portrait
+            .professor-portrait 
+
+            //- Display a welcoming message from the professor
+            .professor-dialogue
+                h2 Greetings, Young Wizard!
+                p Welcome to the Arcane Emporium. What knowledge do you seek today?
+        
+        //- Group frequently asked questions together
+        .faq-list 
+            h2 Frequently Asked Questions
