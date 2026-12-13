@@ -35,7 +35,6 @@ app.get('/', (req, res) => {
 });
 
 // YOUR routes
-
 app.use(require('./routes/shop'));
 app.use(require('./routes/account'));
 app.use(require('./routes/profile'));
@@ -45,5 +44,13 @@ app.use(require('./routes/faq'));
 app.use(require('./routes/about'));
 app.use(require('./routes/contact'));
 
+// Placeholders for the other people's pages, so navbar links do not 404.
+// Delete these when the real routes arrive.
+['payment', 'profile', 'sell', 'search']
+  .forEach(page => app.get('/' + page, (req, res) =>
+    res.send('<p style="font-family:sans-serif;padding:24px">The ' + page + ' page is someone else\'s part. <a href="/shop">Back to shop</a></p>')));
+
+app.use(express.static(path.join(__dirname, 'public')));
+app.use((req, res) => res.status(404).render('404', { title: 'Not found' }));
 
 app.listen(3000, () => console.log('Running at http://localhost:3000/'));
