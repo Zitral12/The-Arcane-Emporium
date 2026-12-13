@@ -36,6 +36,7 @@ app.get('/', (req, res) => {
 });
 
 // YOUR routes
+app.use(require('./routes/payment'));
 app.use(require('./routes/shop'));
 app.use(require('./routes/account'));
 app.use(require('./routes/profile'));
@@ -44,7 +45,6 @@ app.use(require('./routes/search'));
 app.use(require('./routes/faq'));
 app.use(require('./routes/about'));
 app.use(require('./routes/contact'));
-app.use(require('/routes/payment'));
-app.use(require('/routes/sell'));
+app.use(require('./routes/sell'));
 
 app.listen(3000, () => console.log('Running at http://localhost:3000/'));
