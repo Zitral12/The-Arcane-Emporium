@@ -4,6 +4,8 @@ const user = require('./data/user');
 const products = require('./data/products');
 
 const app = express();
+// Allow Express to read data submitted through HTML forms
+app.use(express.urlencoded({ extended: false }));
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
 
@@ -38,10 +40,13 @@ app.use(require('./routes/account'));
 app.use(require('./routes/profile'));
 app.use(require('./routes/home'));
 app.use(require('./routes/search'));
+app.use(require('./routes/faq'));
+app.use(require('./routes/about'));
+app.use(require('./routes/contact'));
 
 // Placeholders for the other people's pages, so navbar links do not 404.
 // Delete these when the real routes arrive.
-['payment', 'profile', 'sell', 'faq', 'about', 'contact', 'search']
+['payment', 'profile', 'sell', 'search']
   .forEach(page => app.get('/' + page, (req, res) =>
     res.send('<p style="font-family:sans-serif;padding:24px">The ' + page + ' page is someone else\'s part. <a href="/shop">Back to shop</a></p>')));
 

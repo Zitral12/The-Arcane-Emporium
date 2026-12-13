@@ -16,6 +16,10 @@ block content
       //- Display the registration heading.
       h1#register-title Enroll at the Academy
 
+      //- Display an error if passwords do not match.
+      if error
+        p.account-error(role='alert')= error
+
       //- Collect the information needed to create a wizard.
       form.account-form(action='/register' method='post')
 

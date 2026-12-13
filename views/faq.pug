@@ -1,0 +1,67 @@
+extends layout 
+
+//- Load the FAQ stylesheet
+block styles
+    link(rel="stylesheet", href="/css/faq.css")
+
+block content
+    section.faq-page 
+
+        //- Display the main FAQ heading
+        h1 Ask the Professor
+
+        //- Introduce the professor and welcome visitors
+        .professor-section 
+
+            //- Reserve space for the professor's portrait
+            .professor-portrait 
+                img(src="/images/products/Wizard-Professor.webp", alt="Wizard professor for FAQ")
+
+            //- Display a welcoming message from the professor
+            .professor-dialogue
+                h2 Greetings, Young Wizard!
+                p Welcome to the Arcane Emporium. What knowledge do you seek today?
+        
+        //- Group frequently asked questions together
+        .faq-list 
+            h2 Frequently Asked Questions
+
+            //- Allow visitors to expand and collapse the answer
+            details.faq-item 
+                summary What is the Arcane Emporium?
+                p The Arcane Emporium is a magical marketplace where aspiring wizards and witches can discover enchanted equipment, powerful spells, magical companions, and other mystical treasures.
+            
+            //- Explain how visitors can register for an account.
+            details.faq-item
+                summary How do I enroll at the Academy?
+                p Select the Enroll tab on the login page, enter your wizard name, email address, and password, then choose your school of magic.
+
+            //- Explain the available schools of magic.
+            details.faq-item
+                summary What are the different schools of magic?
+                p The Academy offers five schools of magic: Flame, Frost, Storm, Nature, and Shadow. Each school represents a unique magical specialty.
+
+            //- Explain the marketplace currency.
+            details.faq-item
+                summary What are Gems?
+                p Gems are the official currency of the Arcane Emporium. Wizards use them to purchase enchanted equipment, magical companions, and other treasures.
+
+            //- Help visitors navigate the shop.
+            details.faq-item
+                summary How do I find magical items?
+                p Visit the Shop to browse available items. You can filter products by category or school of magic, or use the search bar to find a specific item.
+
+            //- Explain how users can access their inventory.
+            details.faq-item
+                summary Where can I find my inventory?
+                p Select Inventory from the navigation bar or visit your wizard profile to access your collection of magical items.
+
+            //- Help users locate their account information.
+            details.faq-item
+                summary Where can I view my wizard profile?
+                p Select Profile from the navigation bar to view your wizard information, Gem balance, inventory, and order history.
+
+            //- Clarify that the website is a demonstration.
+            details.faq-item
+                summary Do I need real money to purchase items?
+                p No real money is required. The Arcane Emporium is a demonstration marketplace that uses fictional Gems and simulated transactions.
