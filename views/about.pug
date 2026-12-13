@@ -1,0 +1,71 @@
+extends layout
+
+//- Load the About page stylesheet
+block styles
+    link(rel="stylesheet", href="/css/about.css")
+
+block content
+    section.about-page 
+
+        //- Introduce the marketplace and its purpose
+        .about-intro 
+            h1 About the Arcane Emporium 
+            p Welcome to the Arcane Emporium, a magical marketplace where wizards and witches can discover enchanted equipment, powerful spells, magical companions, and mystical treasures.
+
+        //- Explain the inspiration behind the website
+        section.about-inspiration 
+            h2 Our Inspiration 
+
+            img.inspiration-logo(src="/images/products/w101.png" alt="Wizard101 Logo")
+
+            p Our website was inspired by Wizard101, a fantasy online multiplayer game that introduced players to a world of magic, adventure, and wizard academies. 
+
+            p We wanted to capture the nostalgia of early 2000s fantasy games and bring that experience into an online marketplace.
+
+        //- Explain the reasoning behind the design
+        section.about-design 
+            h2 Behind the Design 
+
+            p Every design choice was made to help visitors feel like they are exploring a magical academy. From our typography to our color palette, we wanted to create a consistent fantasy atmosphere.
+
+            h3 Typography 
+
+            p We chose Cinzel for our headings because it resembles lettering found in fantasy books and ancient manuscripts. We paired it with Inter to keep descriptions, forms, and navigation easy to read.
+
+            //- Introduce the website color palette
+            h3 Our Color Palette
+
+            p Our colors were chosen to represent magic, mystery, treasure, and adventure.
+
+            //- Display the colors used throughout our website.
+            .color-palette
+
+                .color-card
+                    .color-circle.midnight-purple
+                    h4 Midnight Purple
+                    p #2B1B4D
+                    p Magic and mystery
+
+                .color-card
+                    .color-circle.enchanted-gold
+                    h4 Enchanted Gold
+                    p #F2B83D                    
+                    p Treasure and importance
+
+                .color-card
+                    .color-circle.parchment
+                    h4 Parchment
+                    p #FCEFCF                    
+                    p Ancient scrolls and spellbooks
+
+                .color-card
+                    .color-circle.arcane-teal
+                    h4 Arcane Teal
+                    p #3FD0C9
+                    p Magical energy and interaction
+
+                .color-card
+                    .color-circle.void
+                    h4 Void
+                    p #1B1033
+                    p Depth and contrast

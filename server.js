@@ -41,10 +41,11 @@ app.use(require('./routes/profile'));
 app.use(require('./routes/home'));
 app.use(require('./routes/search'));
 app.use(require('./routes/faq'));
+app.use(require('./routes/about'));
 
 // Placeholders for the other people's pages, so navbar links do not 404.
 // Delete these when the real routes arrive.
-['payment', 'profile', 'sell', 'about', 'contact', 'search']
+['payment', 'profile', 'sell', 'contact', 'search']
   .forEach(page => app.get('/' + page, (req, res) =>
     res.send('<p style="font-family:sans-serif;padding:24px">The ' + page + ' page is someone else\'s part. <a href="/shop">Back to shop</a></p>')));
 
