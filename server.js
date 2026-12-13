@@ -2,7 +2,6 @@ const express = require('express');
 const path = require('path');
 const user = require('./data/user');
 const products = require('./data/products');
-const store = require('./lib/store');
 
 const app = express();
 // Allow Express to read data submitted through HTML forms
