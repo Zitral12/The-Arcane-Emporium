@@ -1,0 +1,45 @@
+//- The cart and checkout page
+extends layout
+
+block styles
+  link(rel='stylesheet' href='/css/payment.css')
+
+block content
+  section.payment
+    h1.page-title Confirm trade
+    if !lines.length
+      .card
+        p Your trade list is empty. Pick something from the shop first.
+        a.btn(href='/shop') Browse the shop
+    else
+      .payment-grid
+        //- Left side: one row per item, then the total
+        .trade-list
+          each l in lines
+            .trade-row.card
+              img(src=l.item.image || '/images/products/placeholder.svg' alt=l.item.name width='48' height='48')
+              span.trade-name= l.item.name
+              span x#{l.qty}
+              span #{l.item.price * l.qty} Gems
+              if !complete
+                form(action='/payment/remove' method='post')
+                  input(type='hidden' name='item' value=l.item.slug)
+                  button.btn-outline.small(type='submit') Remove
+          .total-row Total: #{total} Gems
+        //- Right side: balance before and after, and the Confirm button
+        aside.summary
+          .card
+            p Your balance
+            p.big-number #{balanceBefore.toLocaleString()} Gems
+            p After trade
+            p.big-number(class=afterTrade < 0 ? 'error-text' : '') #{afterTrade.toLocaleString()} Gems
+            if afterTrade < 0
+              p.error-text Not enough Gems for this trade.
+            if !complete
+              a.btn-outline(href='/shop') Keep shopping
+          if !complete
+            form(action='/payment' method='post')
+              button.btn.confirm(type='submit' disabled=(afterTrade < 0)) Confirm trade
+      if complete
+        .card.success
+          p "Trade complete! Your items are in your inventory."
