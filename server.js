@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const user = require('./data/user');
 const products = require('./data/products');
+const store = require('./lib/store');
 
 const app = express();
 // Allow Express to read data submitted through HTML forms
@@ -43,14 +44,7 @@ app.use(require('./routes/search'));
 app.use(require('./routes/faq'));
 app.use(require('./routes/about'));
 app.use(require('./routes/contact'));
-
-// Placeholders for the other people's pages, so navbar links do not 404.
-// Delete these when the real routes arrive.
-['payment', 'profile', 'sell', 'search']
-  .forEach(page => app.get('/' + page, (req, res) =>
-    res.send('<p style="font-family:sans-serif;padding:24px">The ' + page + ' page is someone else\'s part. <a href="/shop">Back to shop</a></p>')));
-
-app.use(express.static(path.join(__dirname, 'public')));
-app.use((req, res) => res.status(404).render('404', { title: 'Not found' }));
+app.use(require('/routes/payment'));
+app.use(require('/routes/sell'));
 
 app.listen(3000, () => console.log('Running at http://localhost:3000/'));
