@@ -1,0 +1,70 @@
+extends layout
+
+//- Load the Contact page stylesheet.
+block styles
+    link(rel="stylesheet", href="/css/contact.css")
+
+block content
+    section.contact-page
+
+        //- Introduce the contact page.
+        .contact-intro
+            h1 Send Us an Owl
+            p Have a question, suggestion, or concern? Our academy is always happy to hear from you.
+
+
+        //- Display a confirmation after submitting the letter.
+        if submitted
+            .contact-confirmation
+                img.owl-image(src="/images/products/owl.png" alt="Owl delivering your letter" width="280" height="280")
+
+                h2 Your Owl Has Taken Flight!
+
+                p Your letter has been sealed and entrusted to our finest messenger. Thank you for reaching out to the Arcane Emporium, young wizard.
+
+                a.btn(href="/contact") Write Another Letter
+
+        //- Display the owl and contact form before submission.
+        else
+            //- Allow visitors to click the owl to reveal the letter.
+            details.owl-container
+                summary.owl-button
+                    img.owl-image(src="/images/products/owl.png" alt="Magical owl carrying a sealed letter" width="280" height="280")
+                    span Click the owl to write your letter
+
+                //- Display the contact form as a magical letter.
+                .contact-letter
+
+                    h2 Dear Arcane Emporium,
+
+                    //- Collect the visitor's contact information.
+                    form.contact-form(action="/contact" method="post")
+
+                        //- Collect the visitor's wizard name.
+                        .contact-field
+                            label(for="wizard-name") Wizard Name
+                            input#wizard-name(type="text" name="wizardName" placeholder="Enter your wizard name" required)
+
+                        //- Collect an email address.
+                        .contact-field
+                            label(for="email") Email Address
+                            input#email(type="email" name="email" placeholder="wizard@example.com" required)
+
+                        //- Allow visitors to select the reason for contacting us.
+                        .contact-field
+                            label(for="subject") Subject
+                            select#subject(name="subject" required)
+                                option(value="" disabled selected) Choose a subject
+                                option(value="general") General Question
+                                option(value="orders") Order Information
+                                option(value="account") Account Assistance
+                                option(value="feedback") Feedback
+                                option(value="other") Other
+
+                        //- Provide space for visitors to write their letter.
+                        .contact-field
+                            label(for="message") Your Message
+                            textarea#message(name="message" rows="6" placeholder="Write your letter here..." required)
+
+                        //- Submit the completed letter.
+                        button(type="submit") Seal & Take Flight
