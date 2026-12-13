@@ -1,0 +1,9 @@
+.sell .strip { margin: 24px 0 12px; }
+.btn.small { padding: 5px 12px; }
+.sell-form { display: grid; gap: 4px; max-width: 520px; }
+.sell-form label { display: block; margin: 12px 0 4px; font-weight: 600; }
+.sell-form input, .sell-form select, .sell-form textarea {
+  width: 100%; padding: 10px; font: inherit; color: var(--purple);
+  background: var(--starlight); border: 1px solid var(--haze); border-radius: var(--radius);
+}
+.sell-form .btn { margin-top: 16px; }
