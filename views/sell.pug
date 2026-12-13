@@ -1,0 +1,51 @@
+extends layout
+
+block styles
+  link(rel='stylesheet' href='/css/payment.css')
+  link(rel='stylesheet' href='/css/sell.css')
+
+block content
+  section.sell
+    h1.page-title Sell
+
+    if error
+      .card.error-text Please fill in every field. The price must be between 1 and 9999 Gems.
+    if listed
+      .card.success
+        p Your item is listed in the shop.
+        a.btn(href='/products/' + listedCategory + '/' + listed) View your item
+
+    //- Part 1: sell what you own back for Gems
+    h2.strip Sell from your inventory
+    if !inventory.length
+      .card
+        p You do not own any items yet. Buy something from the shop first.
+        a.btn(href='/shop') Browse the shop
+    else
+      each l in inventory
+        .trade-row.card
+          img(src=l.item.image || '/images/products/placeholder.svg' alt=l.item.name width='48' height='48')
+          span.trade-name= l.item.name
+          span x#{l.qty}
+          span You get #{sellValue(l.item)} Gems
+          a.btn.small(href='/sell/confirm?item=' + l.item.slug) Sell
+
+    //- Part 2: list a brand new item for others to buy
+    h2.strip List a new item
+    form.sell-form.card(action='/sell/list' method='post')
+      label(for='name') Item name
+      input#name(type='text' name='name' maxlength='40' required)
+      label(for='category') Category
+      select#category(name='category' required)
+        each c in categories
+          option(value=c)= c.charAt(0).toUpperCase() + c.slice(1)
+      label(for='school') School
+      select#school(name='school')
+        option(value='all') All schools
+        each s in schools
+          option(value=s)= s.charAt(0).toUpperCase() + s.slice(1)
+      label(for='price') Price in Gems
+      input#price(type='number' name='price' min='1' max='9999' required)
+      label(for='description') Description
+      textarea#description(name='description' rows='3' maxlength='200' required)
+      button.btn(type='submit') List item

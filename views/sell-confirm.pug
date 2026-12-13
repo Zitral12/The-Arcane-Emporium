@@ -1,0 +1,33 @@
+extends layout
+
+block styles
+  link(rel='stylesheet' href='/css/payment.css')
+
+block content
+  section.payment
+    h1.page-title Confirm sale
+    .payment-grid
+      .trade-list
+        .trade-row.card
+          img(src=item.image || '/images/products/placeholder.svg' alt=item.name width='48' height='48')
+          span.trade-name= item.name
+          span x1
+          span #{value} Gems
+        .total-row You receive: #{value} Gems
+      aside.summary
+        .card
+          p Your balance
+          p.big-number #{before.toLocaleString()} Gems
+          p After sale
+          p.big-number #{after.toLocaleString()} Gems
+          if !complete
+            a.btn-outline(href='/sell') Back to sell
+        if !complete
+          form(action='/sell/confirm' method='post')
+            input(type='hidden' name='item' value=item.slug)
+            button.btn.confirm(type='submit') Confirm sale
+    if complete
+      .card.success
+        p "Sale complete! #{value} Gems were added to your balance."
+        a.btn(href='/sell') Sell another item
+    p.note This is a mock sale. No real money is involved.
