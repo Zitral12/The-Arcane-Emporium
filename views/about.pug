@@ -1,71 +1,118 @@
 extends layout
 
-//- Load the About page stylesheet
+//- Load the About page stylesheet.
 block styles
     link(rel="stylesheet", href="/css/about.css")
 
 block content
-    section.about-page 
+    section.about-page
 
-        //- Introduce the marketplace and its purpose
-        .about-intro 
-            h1 About the Arcane Emporium 
+        //- Introduce our marketplace and its purpose.
+        .about-intro
+            h1 About the Arcane Emporium
             p Welcome to the Arcane Emporium, a magical marketplace where wizards and witches can discover enchanted equipment, powerful spells, magical companions, and mystical treasures.
 
-        //- Explain the inspiration behind the website
-        section.about-inspiration 
-            h2 Our Inspiration 
+        //- Group the expandable sections together.
+        .about-sections
 
-            img.inspiration-logo(src="/images/products/w101.png" alt="Wizard101 Logo")
+            //- Explain our inspiration and display this section by default.
+            details.about-item(open)
+                summary Our Inspiration
 
-            p Our website was inspired by Wizard101, a fantasy online multiplayer game that introduced players to a world of magic, adventure, and wizard academies. 
+                .about-content
+                    img.inspiration-logo(src="/images/products/w101.png" alt="Wizard101 Logo")
 
-            p We wanted to capture the nostalgia of early 2000s fantasy games and bring that experience into an online marketplace.
+                    p Our website was inspired by Wizard101, a fantasy multiplayer game that introduced players to a world of magic, adventure, and wizard academies.
 
-        //- Explain the reasoning behind the design
-        section.about-design 
-            h2 Behind the Design 
+                    p We wanted to capture the nostalgia of fantasy games from the 2000s and bring that experience into an online marketplace.
 
-            p Every design choice was made to help visitors feel like they are exploring a magical academy. From our typography to our color palette, we wanted to create a consistent fantasy atmosphere.
+                    p From enchanted equipment to magical companions, our goal was to make shopping feel like preparing for your next magical adventure.
 
-            h3 Typography 
+            //- Explain why we chose our website's layout and appearance.
+            details.about-item
+                summary Behind the Design
 
-            p We chose Cinzel for our headings because it resembles lettering found in fantasy books and ancient manuscripts. We paired it with Inter to keep descriptions, forms, and navigation easy to read.
+                .about-content
+                    p Our team wanted visitors to feel like they were exploring a magical academy when browsing the marketplace.
 
-            //- Introduce the website color palette
-            h3 Our Color Palette
+                    p We used parchment-style cards, golden borders, magical illustrations, and deep purple backgrounds to create a consistent fantasy theme.
 
-            p Our colors were chosen to represent magic, mystery, treasure, and adventure.
+                    p We also focused on keeping navigation simple, organizing products into categories, and making the website accessible across different screen sizes.
 
-            //- Display the colors used throughout our website.
-            .color-palette
+            //- Explain and demonstrate our font choices.
+            details.about-item
+                summary Typography
 
-                .color-card
-                    .color-circle.midnight-purple
-                    h4 Midnight Purple
-                    p #2B1B4D
-                    p Magic and mystery
+                .about-content
+                    h3.font-cinzel Cinzel
+                    p We chose Cinzel for our headings because it resembles lettering found in fantasy books, ancient manuscripts, and magical spellbooks.
 
-                .color-card
-                    .color-circle.enchanted-gold
-                    h4 Enchanted Gold
-                    p #F2B83D                    
-                    p Treasure and importance
+                    h3.font-inter Inter
+                    p We chose Inter for our descriptions, forms, and navigation because its simple appearance makes information easy to read.
 
-                .color-card
-                    .color-circle.parchment
-                    h4 Parchment
-                    p #FCEFCF                    
-                    p Ancient scrolls and spellbooks
+                    p Together, these fonts help balance our fantasy theme with everyday readability.
 
-                .color-card
-                    .color-circle.arcane-teal
-                    h4 Arcane Teal
-                    p #3FD0C9
-                    p Magical energy and interaction
+            //- Display our color palette and explain its purpose.
+            details.about-item
+                summary Our Color Palette
 
-                .color-card
-                    .color-circle.void
-                    h4 Void
-                    p #1B1033
-                    p Depth and contrast
+                .about-content
+                    p Our color palette was chosen to capture the atmosphere of a magical academy while keeping the website visually consistent.
+
+                    .color-palette
+
+                        .color-card
+                            .color-circle.midnight-purple
+                            h4 Midnight Purple
+                            p #2B1B4D
+                            p Represents magic and mystery.
+
+                        .color-card
+                            .color-circle.enchanted-gold
+                            h4 Enchanted Gold
+                            p #F2B83D
+                            p Represents treasure and highlights important actions.
+
+                        .color-card
+                            .color-circle.parchment
+                            h4 Parchment
+                            p #FCEFCF
+                            p Inspired by ancient scrolls and spellbooks.
+
+                        .color-card
+                            .color-circle.arcane-teal
+                            h4 Arcane Teal
+                            p #3FD0C9
+                            p Represents magical energy and highlights interactive elements.
+
+                        .color-card
+                            .color-circle.void
+                            h4 Void
+                            p #1B1033
+                            p Creates depth and contrast throughout the website.
+
+            //- Introduce our development team.
+            details.about-item
+                summary Meet the Team
+
+                .about-content
+                    h3 Arcane Tavern
+
+                    p The Arcane Emporium was created by three Computer Science students at San Francisco State University as part of our CSC 317 web development project.
+
+                    p Our team combined our interest in fantasy games with the web development skills we learned throughout the semester.
+
+                    //- Display each team member and their contributions.
+                    .team-grid
+
+                        .team-card
+                            h4 John Philip Mislang
+                            p Login and registration, FAQ, About, Contact, and footer design.
+
+                        .team-card
+                            h4 Jayden Ton-That
+                            p Shop, product pages, and shopping cart development.
+
+                        .team-card
+                            h4 Josue Cruz
+                            p Homepage, user profile, and project documentation.
