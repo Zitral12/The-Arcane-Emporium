@@ -1,17 +1,66 @@
+
 include mixins/product-card
 
 doctype html
 html(lang='en')
   head
-  meta(charset='utf-8')
-  meta(name='viewport' content='width=device-width, initial-scale=1')
-  title #{title} | The Arcane Emporium
-  link(rel='icon' type='image/png' href='/images/products/w101.png')
-  link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=swap')
-  link(rel='stylesheet' href='/css/main.css')
-  block styles
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    title #{title} | The Arcane Emporium
+    link(rel='icon' type='image/png' href='/images/products/w101.png')
+    link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=swap')
+    link(rel='stylesheet' href='/css/main.css')
+    block styles
+
   body
     include includes/navbar
+
     main
       block content
+
+    //- Add to Cart pop-up
+    #cart-added-modal.cart-modal(hidden)
+      .cart-modal-content
+        h2 Item Added to Cart!
+        p Your item has been added successfully.
+
+        .cart-modal-buttons
+          button#continue-shopping(type='button') Continue Shopping
+          a#go-to-cart(href='/payment') Go to Cart
+
     include includes/footer
+
+    script.
+      document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('cart-added-modal');
+        const continueButton = document.getElementById('continue-shopping');
+
+        if (!modal || !continueButton) return;
+
+        const url = new URL(window.location.href);
+
+        if (url.searchParams.get('added') === '1') {
+          modal.hidden = false;
+
+          // Remove the indicator from the address bar
+          url.searchParams.delete('added');
+
+          window.history.replaceState(
+            {},
+            '',
+            url.pathname + url.search + url.hash
+          );
+        }
+
+        // Close pop-up and continue shopping
+        continueButton.addEventListener('click', () => {
+          modal.hidden = true;
+        });
+
+        // Close pop-up when clicking outside it
+        modal.addEventListener('click', (event) => {
+          if (event.target === modal) {
+            modal.hidden = true;
+          }
+        });
+      });

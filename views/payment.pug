@@ -1,4 +1,4 @@
-//- The cart and checkout page
+
 extends layout
 
 block styles
@@ -7,39 +7,84 @@ block styles
 block content
   section.payment
     h1.page-title Confirm trade
-    if !lines.length
+
+    if complete
+      .card.success
+        p Trade complete! Your items have been purchased.
+        a.btn(href='/profile#inventory') View inventory
+        a.btn-outline(href='/shop') Continue shopping
+
+    else if !lines.length
       .card
         p Your trade list is empty. Pick something from the shop first.
         a.btn(href='/shop') Browse the shop
+
     else
       .payment-grid
-        //- Left side: one row per item, then the total
         .trade-list
+
           each l in lines
             .trade-row.card
-              img(src=l.item.image || '/images/products/placeholder.svg' alt=l.item.name width='48' height='48')
+
+              img(
+                src=l.item.image || '/images/products/placeholder.svg'
+                alt=l.item.name
+                width='48'
+                height='48'
+              )
+
               span.trade-name= l.item.name
-              span x#{l.qty}
-              span #{l.item.price * l.qty} Gems
-              if !complete
+
+              .quantity-controls
+
                 form(action='/payment/remove' method='post')
                   input(type='hidden' name='item' value=l.item.slug)
-                  button.btn-outline.small(type='submit') Remove
-          .total-row Total: #{total} Gems
-        //- Right side: balance before and after, and the Confirm button
+                  input(type='hidden' name='action' value='decrease')
+                  button.btn-outline.small(
+                    type='submit'
+                    aria-label='Decrease quantity'
+                  ) −
+
+                span.quantity= l.qty
+
+                form(action='/payment/remove' method='post')
+                  input(type='hidden' name='item' value=l.item.slug)
+                  input(type='hidden' name='action' value='increase')
+                  button.btn-outline.small(
+                    type='submit'
+                    disabled=(l.qty >= 9)
+                    aria-label='Increase quantity'
+                  ) +
+
+              span.item-total #{l.item.price * l.qty} Gems
+
+              form(action='/payment/remove' method='post')
+                input(type='hidden' name='item' value=l.item.slug)
+                input(type='hidden' name='action' value='remove')
+                button.btn-outline.small.remove-item(
+                  type='submit'
+                ) Remove
+
+          .total-row
+            | Total: #{total} Gems
+
         aside.summary
           .card
             p Your balance
-            p.big-number #{balanceBefore.toLocaleString()} Gems
+            p.big-number #{user.gems.toLocaleString()} Gems
+
             p After trade
             p.big-number(class=afterTrade < 0 ? 'error-text' : '') #{afterTrade.toLocaleString()} Gems
+
             if afterTrade < 0
               p.error-text Not enough Gems for this trade.
-            if !complete
-              a.btn-outline(href='/shop') Keep shopping
-          if !complete
-            form(action='/payment' method='post')
-              button.btn.confirm(type='submit' disabled=(afterTrade < 0)) Confirm trade
-      if complete
-        .card.success
-          p "Trade complete! Your items are in your inventory."
+
+            a.btn-outline(href='/shop') Keep shopping
+
+          form(action='/payment' method='post')
+            button.btn.confirm(
+              type='submit'
+              disabled=(afterTrade < 0)
+            ) Confirm trade
+
+      p.note No real payment information is collected. This is a mock checkout.

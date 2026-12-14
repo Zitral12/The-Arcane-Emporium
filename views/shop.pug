@@ -1,3 +1,4 @@
+//- Shop page: used for all items, one category, or one school
 extends layout
 
 block styles
@@ -6,6 +7,7 @@ block styles
 block content
   section.shop
     h1= heading
+    //- Filter links: categories and schools
     .filters.card
       nav(aria-label='Categories')
         span.filter-label Category
@@ -23,6 +25,7 @@ block content
         each p in items
           +productCard(p)
     else
+      //- Shown when no items match
       .card.empty
         p No items match that filter.
         a.btn-outline(href='/shop') Clear filters

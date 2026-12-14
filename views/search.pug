@@ -1,4 +1,3 @@
-//- Search page: search bar on top, filters on the left, results on the right
 extends layout
 
 block styles
@@ -8,8 +7,6 @@ block styles
 block content
   section.search
     h1 Search
-    //- The search form. The filters below point to it with form='search-form',
-    //- so they count as part of it even though they sit outside it.
     form#search-form(action='/search' method='get')
       .search-bar.card
         input(type='search' name='q' value=q placeholder='Search the spell book...' aria-label='Search the spell book')
@@ -33,7 +30,6 @@ block content
         p.result-count #{results.length} #{results.length === 1 ? 'result' : 'results'}
         each p in results
           - var url = '/products/' + p.category + '/' + p.slug
-          //- One row per result. Its Add to cart form is separate from the search form.
           article.result-row.card
             a.thumb(href=url)
               img(src=p.image || '/images/products/placeholder.svg' alt=p.name width='56' height='56')
