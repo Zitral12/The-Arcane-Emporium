@@ -1,0 +1,20 @@
+//- Home page (storefront)
+extends layout
+
+block styles
+  link(rel='stylesheet' href='/css/shop.css')
+  link(rel='stylesheet' href='/css/home.css')
+
+block content
+  //- Shopkeeper portrait and welcome box
+  section.hero
+    .portrait.card
+      p Wizard shopkeeper portrait
+    .dialogue.card
+      p.greeting "Welcome, young wizard! Browse my wares."
+      a.btn(href='/shop') Enter Shop
+  //- Four featured items
+  h2.strip Featured Spells
+  .grid.featured
+    each p in featured
+      +productCard(p)

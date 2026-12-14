@@ -1,51 +1,103 @@
+
 extends layout
 
-block styles
-  link(rel='stylesheet' href='/css/payment.css')
+block append styles
   link(rel='stylesheet' href='/css/sell.css')
 
 block content
-  section.sell
-    h1.page-title Sell
+  main.sell-page
+    h1 Sell & Trade
+    p.market-description
+      | Buy, sell, and trade magical items in the Emporium marketplace.
 
-    if error
-      .card.error-text Please fill in every field. The price must be between 1 and 9999 Gems.
-    if listed
-      .card.success
-        p Your item is listed in the shop.
-        a.btn(href='/products/' + listedCategory + '/' + listed) View your item
+    if message
+      p.market-message= message
 
-    //- Part 1: sell what you own back for Gems
-    h2.strip Sell from your inventory
-    if !inventory.length
-      .card
-        p You do not own any items yet. Buy something from the shop first.
-        a.btn(href='/shop') Browse the shop
-    else
-      each l in inventory
-        .trade-row.card
-          img(src=l.item.image || '/images/products/placeholder.svg' alt=l.item.name width='48' height='48')
-          span.trade-name= l.item.name
-          span x#{l.qty}
-          span You get #{sellValue(l.item)} Gems
-          a.btn.small(href='/sell/confirm?item=' + l.item.slug) Sell
+    section.sell-section
+      h2 Your Gems
+      p.gem-balance #{user.gems} Gems
 
-    //- Part 2: list a brand new item for others to buy
-    h2.strip List a new item
-    form.sell-form.card(action='/sell/list' method='post')
-      label(for='name') Item name
-      input#name(type='text' name='name' maxlength='40' required)
-      label(for='category') Category
-      select#category(name='category' required)
-        each c in categories
-          option(value=c)= c.charAt(0).toUpperCase() + c.slice(1)
-      label(for='school') School
-      select#school(name='school')
-        option(value='all') All schools
-        each s in schools
-          option(value=s)= s.charAt(0).toUpperCase() + s.slice(1)
-      label(for='price') Price in Gems
-      input#price(type='number' name='price' min='1' max='9999' required)
-      label(for='description') Description
-      textarea#description(name='description' rows='3' maxlength='200' required)
-      button.btn(type='submit') List item
+    section.sell-section
+      h2 Sell Your Items
+
+      if inventory.length
+        .market-grid
+          each item in inventory
+            article.market-card
+              img(
+                src=item.product.image || '/images/products/placeholder.svg'
+                alt=item.product.name
+              )
+
+              h3= item.product.name
+              p School: #{item.product.school || 'Unknown'}
+              p Available: #{item.qty}
+
+              form(action='/sell/list' method='POST')
+                input(type='hidden' name='slug' value=item.slug)
+
+                label Price in Gems
+                input(
+                  type='number'
+                  name='price'
+                  min='1'
+                  required
+                )
+
+                label Quantity
+                input(
+                  type='number'
+                  name='qty'
+                  min='1'
+                  max=item.qty
+                  value='1'
+                  required
+                )
+
+                button(type='submit') List Item
+      else
+        p Your inventory is currently empty.
+        a(href='/shop') Browse the Shop
+
+    section.sell-section
+      h2 Marketplace
+
+      if marketplace.length
+        .market-grid
+          each listing in marketplace
+            article.market-card
+              img(
+                src=listing.product.image || '/images/products/placeholder.svg'
+                alt=listing.product.name
+              )
+
+              h3= listing.product.name
+              p School: #{listing.product.school || 'Unknown'}
+              p Seller: #{listing.seller}
+              p Quantity: #{listing.qty}
+              p.price #{listing.price} Gems each
+
+              if listing.sellerId === 'you'
+                form(action='/sell/simulate-sale' method='POST')
+                  input(type='hidden' name='id' value=listing.id)
+                  button(type='submit') Simulate Buyer Purchase
+
+              else
+                form(action='/sell/buy' method='POST')
+                  input(type='hidden' name='id' value=listing.id)
+                  button(type='submit') Buy with Gems
+
+                if inventory.length
+                  form(action='/sell/trade' method='POST')
+                    input(type='hidden' name='id' value=listing.id)
+
+                    label Trade one of your items
+
+                    select(name='offeredSlug' required)
+                      each item in inventory
+                        option(value=item.slug)
+                          | #{item.product.name} (#{item.qty} owned)
+
+                    button(type='submit') Trade Item
+      else
+        p There are currently no marketplace listings.

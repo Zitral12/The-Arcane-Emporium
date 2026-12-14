@@ -17,7 +17,9 @@ block content
       h1= product.name
       p.price #{product.price} Gems
       p= product.description
-      a.btn(href='/payment?item=' + product.slug) Buy
+      form.add-form(action='/payment/add' method='post')
+        input(type='hidden' name='item' value=product.slug)
+        button.btn(type='submit') Add to cart
   if related.length
     h2.strip More #{product.category}
     .grid
