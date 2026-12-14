@@ -34,9 +34,16 @@ header.navbar
     a(href='/faq') Help
 
   form#nav-search.nav-search(action='/search' method='get' role='search')
-    input(type='search' name='q' placeholder='Search spells' aria-label='Search spells')
+    input(
+      type='search'
+      name='q'
+      placeholder='Search spells'
+      aria-label='Search spells'
+    )
 
   #nav-account.nav-account
     span.gems #{user.gems.toLocaleString()} Gems
+    a(href='/payment') Cart (#{cartCount || 0})
     a(href='/profile') Profile
     a(href='/login') Log in
+  
