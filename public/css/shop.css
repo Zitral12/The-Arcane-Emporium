@@ -1,3 +1,4 @@
+/* Styles for the shop, product pages, and item cards (Jaden's file) */
 .shop h1 { margin-top: 0; }
 .filters { display: grid; gap: 8px; padding: 12px 16px; margin: 12px 0; }
 .filters nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
@@ -8,11 +9,23 @@
 .result-count { color: var(--mist); margin: 16px 0 0; }
 .empty { margin-top: 16px; }
 
+/* Miscellaneous items belong to every school */
 .school-all { background: var(--haze); color: var(--void); }
 
 .card-image { display: block; }
 .card-image img, .product-image img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: var(--radius); }
 
+/* Single product page */
 .breadcrumb { margin-bottom: 16px; font-size: 0.9rem; }
-.product-detail { margin-bottom: 32px; }
+.product-detail { display: grid; grid-template-columns: 260px 1fr; gap: 16px; margin-bottom: 32px; }
+.product-image { display: flex; align-items: center; justify-content: center; }
+.product-info h1 { margin-top: 8px; }
 .product-info .btn { margin-top: 8px; }
+.school-tag { display: inline-block; padding: 2px 10px; border-radius: var(--radius); font-size: 0.85rem; font-weight: 600; text-transform: capitalize; }
+
+/* Add to cart form: no extra space around it */
+.add-form { margin: 0; }
+
+@media (max-width: 800px) {
+  .product-detail { grid-template-columns: 1fr; }
+}
