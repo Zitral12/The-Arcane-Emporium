@@ -1,1 +1,7 @@
-module.exports = { name: 'DUMMY NAME', gems: 676767 };
+module.exports = {
+    name: 'DUMMY NAME',
+    gems: 676767,
+    inventory: [],
+    wishlist: [],
+    orderHistory: []
+};
