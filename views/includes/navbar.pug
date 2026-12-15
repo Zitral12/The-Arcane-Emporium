@@ -42,8 +42,7 @@ header.navbar
     )
 
   #nav-account.nav-account
-    span.gems #{user.gems.toLocaleString()} Gems
+    span.gems #{(user && user.gems != null ? user.gems : 0).toLocaleString()} Gems
     a(href='/payment') Cart (#{cartCount || 0})
     a(href='/profile') Profile
     a(href='/login') Log in
-  

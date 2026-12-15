@@ -1,193 +1,237 @@
-
 const express = require('express');
 const products = require('../data/products');
-const user = require('../data/user');
+const users = require('../data/user');
 const marketplace = require('../data/marketplace');
 
 const router = express.Router();
 
-user.inventory ||= [];
-
-// Find a product in the existing catalog
+// Find a product in the catalog.
 function findProduct(slug) {
-  return products.find(product => product.slug === slug);
+    return products.find(product => product.slug === slug);
 }
 
-// Find an item in the user's inventory
-function findInventoryItem(slug) {
-  return user.inventory.find(item => item.slug === slug);
+// Find an item in a specific user's inventory.
+function findInventoryItem(user, slug) {
+    return user.inventory.find(item => item.slug === slug);
 }
 
-// Add an item to inventory
-function addItem(slug, qty = 1) {
-  const existing = findInventoryItem(slug);
+// Add an item to inventory.
+function addItem(user, slug, qty = 1) {
+    const existing = findInventoryItem(user, slug);
 
-  if (existing) {
-    existing.qty += qty;
-  } else {
-    user.inventory.push({ slug, qty });
-  }
+    if (existing) {
+        existing.qty += qty;
+    } else {
+        user.inventory.push({ slug, qty });
+    }
 }
 
-// Remove an item from inventory
-function removeItem(slug, qty = 1) {
-  const existing = findInventoryItem(slug);
+// Remove an item from inventory.
+function removeItem(user, slug, qty = 1) {
+    const existing = findInventoryItem(user, slug);
 
-  if (!existing || existing.qty < qty) {
-    return false;
-  }
+    if (!existing || existing.qty < qty) {
+        return false;
+    }
 
-  existing.qty -= qty;
+    existing.qty -= qty;
 
-  if (existing.qty === 0) {
-    user.inventory = user.inventory.filter(
-      item => item.slug !== slug
-    );
-  }
+    if (existing.qty === 0) {
+        user.inventory = user.inventory.filter(
+            item => item.slug !== slug
+        );
+    }
 
-  return true;
+    return true;
 }
 
-// Get marketplace listings with product information
+// Get marketplace listings with product information.
 function getListings() {
-  return marketplace
-    .map(listing => ({
-      ...listing,
-      product: findProduct(listing.slug)
-    }))
-    .filter(listing => listing.product);
+    return marketplace
+        .map(listing => ({
+            ...listing,
+            product: findProduct(listing.slug)
+        }))
+        .filter(listing => listing.product);
 }
 
-// Display Sell & Trade
+// Display Sell & Trade.
 router.get('/sell', (req, res) => {
-  const inventory = user.inventory
-    .map(item => ({
-      ...item,
-      product: findProduct(item.slug)
-    }))
-    .filter(item => item.product);
+    if (!req.user) {
+        return res.redirect('/login');
+    }
 
-  res.render('sell', {
-    title: 'Sell & Trade',
-    inventory,
-    marketplace: getListings(),
-    message: req.query.message || ''
-  });
+    const user = req.user;
+
+    user.inventory ||= [];
+
+    const inventory = user.inventory
+        .map(item => ({
+            ...item,
+            product: findProduct(item.slug)
+        }))
+        .filter(item => item.product);
+
+    const listings = getListings().map(listing => ({
+        ...listing,
+        isOwner: listing.sellerId === user.id
+    }));
+
+    res.render('sell', {
+        title: 'Sell & Trade',
+        user,
+        inventory,
+        marketplace: listings,
+        message: req.query.message || ''
+    });
 });
 
-// List an inventory item
+// List an inventory item.
 router.post('/sell/list', (req, res) => {
-  const slug = req.body.slug;
-  const price = Number(req.body.price);
-  const qty = Number(req.body.qty);
+    if (!req.user) {
+        return res.redirect('/login');
+    }
 
-  const product = findProduct(slug);
-  const inventoryItem = findInventoryItem(slug);
+    const user = req.user;
+    user.inventory ||= [];
 
-  if (
-    !product ||
-    !inventoryItem ||
-    !Number.isInteger(price) ||
-    price < 1 ||
-    !Number.isInteger(qty) ||
-    qty < 1 ||
-    qty > inventoryItem.qty
-  ) {
-    return res.redirect('/sell?message=Invalid listing details');
-  }
+    const slug = req.body.slug;
+    const price = Number(req.body.price);
+    const qty = Number(req.body.qty);
 
-  // Remove the listed items from available inventory
-  removeItem(slug, qty);
+    const product = findProduct(slug);
+    const inventoryItem = findInventoryItem(user, slug);
 
-  marketplace.push({
-    id: Date.now(),
-    slug,
-    price,
-    seller: user.name,
-    sellerId: 'you',
-    qty
-  });
+    if (
+        !product ||
+        !inventoryItem ||
+        !Number.isInteger(price) ||
+        price < 1 ||
+        !Number.isInteger(qty) ||
+        qty < 1 ||
+        qty > inventoryItem.qty
+    ) {
+        return res.redirect('/sell?message=Invalid listing details');
+    }
 
-  res.redirect('/sell?message=Item listed successfully');
+    if (!removeItem(user, slug, qty)) {
+        return res.redirect('/sell?message=Unable to list item');
+    }
+
+    marketplace.push({
+        id: Date.now(),
+        slug,
+        price,
+        seller: user.name,
+        sellerId: user.id,
+        qty
+    });
+
+    res.redirect('/sell?message=Item listed successfully');
 });
 
-// Buy a marketplace listing
+// Buy a marketplace listing.
 router.post('/sell/buy', (req, res) => {
-  const id = Number(req.body.id);
+    if (!req.user) {
+        return res.redirect('/login');
+    }
 
-  const listing = marketplace.find(item => item.id === id);
+    const user = req.user;
+    user.inventory ||= [];
 
-  if (!listing || listing.sellerId === 'you') {
-    return res.redirect('/sell?message=Listing unavailable');
-  }
+    const id = Number(req.body.id);
+    const listing = marketplace.find(item => item.id === id);
 
-  const total = listing.price * listing.qty;
+    if (
+        !listing ||
+        listing.sellerId === user.id ||
+        listing.sellerId === 'you'
+    ) {
+        return res.redirect('/sell?message=Listing unavailable');
+    }
 
-  if (user.gems < total) {
-    return res.redirect('/sell?message=Not enough Gems');
-  }
+    const total = listing.price * listing.qty;
 
-  // Deduct Gems and add the purchased items
-  user.gems -= total;
-  addItem(listing.slug, listing.qty);
+    if (user.gems < total) {
+        return res.redirect('/sell?message=Not enough Gems');
+    }
 
-  // Remove the purchased listing
-  const index = marketplace.findIndex(item => item.id === id);
-  marketplace.splice(index, 1);
+    user.gems -= total;
+    addItem(user, listing.slug, listing.qty);
 
-  res.redirect('/sell?message=Purchase successful');
+    // Credit the seller if their account still exists.
+    const seller = users.findById(listing.sellerId);
+
+    if (seller) {
+        seller.gems += total;
+    }
+
+    const index = marketplace.findIndex(item => item.id === id);
+    marketplace.splice(index, 1);
+
+    res.redirect('/sell?message=Purchase successful');
 });
 
-// Simulate another player buying your listing
+// Simulate another player buying your listing.
 router.post('/sell/simulate-sale', (req, res) => {
-  const id = Number(req.body.id);
+    if (!req.user) {
+        return res.redirect('/login');
+    }
 
-  const listing = marketplace.find(item => item.id === id);
+    const user = req.user;
+    const id = Number(req.body.id);
 
-  if (!listing || listing.sellerId !== 'you') {
-    return res.redirect('/sell?message=Listing unavailable');
-  }
+    const listing = marketplace.find(item => item.id === id);
 
-  // Credit Gems from the simulated sale
-  user.gems += listing.price * listing.qty;
+    if (!listing || listing.sellerId !== user.id) {
+        return res.redirect('/sell?message=Listing unavailable');
+    }
 
-  // Remove the sold listing
-  const index = marketplace.findIndex(item => item.id === id);
-  marketplace.splice(index, 1);
+    user.gems += listing.price * listing.qty;
 
-  res.redirect('/sell?message=Simulated sale successful');
+    const index = marketplace.findIndex(item => item.id === id);
+    marketplace.splice(index, 1);
+
+    res.redirect('/sell?message=Simulated sale successful');
 });
 
-// Trade one inventory item for a marketplace listing
+// Trade one inventory item for a marketplace listing.
 router.post('/sell/trade', (req, res) => {
-  const id = Number(req.body.id);
-  const offeredSlug = req.body.offeredSlug;
+    if (!req.user) {
+        return res.redirect('/login');
+    }
 
-  const listing = marketplace.find(item => item.id === id);
-  const offeredProduct = findProduct(offeredSlug);
-  const offeredItem = findInventoryItem(offeredSlug);
+    const user = req.user;
+    user.inventory ||= [];
 
-  if (
-    !listing ||
-    listing.sellerId === 'you' ||
-    !offeredProduct ||
-    !offeredItem ||
-    offeredItem.qty < 1
-  ) {
-    return res.redirect('/sell?message=Trade unavailable');
-  }
+    const id = Number(req.body.id);
+    const offeredSlug = req.body.offeredSlug;
 
-  // Remove one offered item
-  removeItem(offeredSlug, 1);
+    const listing = marketplace.find(item => item.id === id);
+    const offeredProduct = findProduct(offeredSlug);
+    const offeredItem = findInventoryItem(user, offeredSlug);
 
-  // Add the received listing items
-  addItem(listing.slug, listing.qty);
+    if (
+        !listing ||
+        listing.sellerId === user.id ||
+        listing.sellerId === 'you' ||
+        !offeredProduct ||
+        !offeredItem ||
+        offeredItem.qty < 1
+    ) {
+        return res.redirect('/sell?message=Trade unavailable');
+    }
 
-  // Remove the completed listing
-  const index = marketplace.findIndex(item => item.id === id);
-  marketplace.splice(index, 1);
+    if (!removeItem(user, offeredSlug, 1)) {
+        return res.redirect('/sell?message=Trade unavailable');
+    }
 
-  res.redirect('/sell?message=Trade successful');
+    addItem(user, listing.slug, listing.qty);
+
+    const index = marketplace.findIndex(item => item.id === id);
+    marketplace.splice(index, 1);
+
+    res.redirect('/sell?message=Trade successful');
 });
 
 module.exports = router;

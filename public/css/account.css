@@ -1,39 +1,49 @@
-/*  Stored reusable color variables on this block to keep it consistent.
-    This will also allow our team to change colors easily.  */
+
+/* =========================================
+   ACCOUNT COLOR VARIABLES
+   ========================================= */
+
+/* Stored reusable color variables on this block to keep it consistent.
+   This will also allow our team to change colors easily. */
+
 .account-page {
-  --midnight-purple: #2B1B4D;
-  --enchanted-gold: #F2B83D;
-  --arcane-teal: #3FD0C9;
-  --parchment: #FCEFCF;
-  --void-ink: #1B1033;
-  --dusk-grey: #3A2D5C;
-  --smoke: #6E6488;
-  --moon-haze: #C9C4DA;
-  --starlight: #F4F0FA;
-  --sunbeam: #F5C65E;
-  --amber: #C98F1C;
-  --butter: #FAE3AB;
-  --candle: #F8D585;
+    --midnight-purple: #2B1B4D;
+    --enchanted-gold: #F2B83D;
+    --arcane-teal: #3FD0C9;
+    --parchment: #FCEFCF;
+    --void-ink: #1B1033;
+    --dusk-grey: #3A2D5C;
+    --smoke: #6E6488;
+    --moon-haze: #C9C4DA;
+    --starlight: #F4F0FA;
+    --sunbeam: #F5C65E;
+    --amber: #C98F1C;
+    --butter: #FAE3AB;
+    --candle: #F8D585;
 }
 
-/*  This centers the login card.  */
+/* =========================================
+   ACCOUNT PAGE
+   ========================================= */
+
 .account-page {
     display: grid;
     place-items: center;
     min-height: 70vh;
     padding: 40px 16px;
     background-color: var(--midnight-purple);
-    font-family: 'inter', sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 
-/*  This creates a parchment-style container for the login form.
-    Limits the width and adjust padding based on the size of the screen.  */
+/* =========================================
+   ACCOUNT CARD
+   ========================================= */
+
 .account-card {
     box-sizing: border-box;
     width: 100%;
     max-width: 416px;
-    padding: clamp(24px, 5vw, 40px); /*  clamp keeps padding between 24px and 40px. 
-                                         it scales with the viewport width.  */
+    padding: clamp(24px, 5vw, 40px);
 
     background-color: var(--parchment);
     color: var(--midnight-purple);
@@ -44,14 +54,16 @@
     box-shadow: 0 4px 16px rgba(27, 16, 51, 0.35);
 }
 
-/*  This will display Enroll and Login tabs side by side with space between them.  */
+/* =========================================
+   ACCOUNT TABS
+   ========================================= */
+
 .account-tabs {
     display: flex;
     gap: 8px;
     margin-bottom: 28px;
 }
 
-/*  This gives both tabs equal width and an outlined appearance.  */
 .account-tabs a {
     flex: 1;
     padding: 10px;
@@ -69,24 +81,29 @@
     transition: background-color 0.2s ease;
 }
 
-/*  hover effect.  */
 .account-tabs a:hover {
     background-color: var(--butter);
 }
 
-/*  darkens the background of the clicked tab.  */
 .account-tabs a:active {
     background-color: var(--candle);
 }
 
-/*  Highlights currently selected page.  */
 .account-tabs a[aria-current='page'] {
     background-color: var(--enchanted-gold);
     border-color: var(--enchanted-gold);
     color: var(--midnight-purple);
 }
 
-/*  This uses the team's font and also centers the heading within the card.  */
+.account-tabs a:focus-visible {
+    outline: 2px solid var(--midnight-purple);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   ACCOUNT HEADING
+   ========================================= */
+
 .account-card h1 {
     margin: 0;
     color: var(--midnight-purple);
@@ -97,8 +114,10 @@
     text-align: center;
 }
 
-/*  This styles the instructions with a softer text color
-    to distinguish them from the main heading.  */
+/* =========================================
+   ACCOUNT DESCRIPTION
+   ========================================= */
+
 .account-hint {
     margin: 8px 0 24px;
 
@@ -109,29 +128,48 @@
     text-align: center;
 }
 
-/*  This will stack the form elements vertically with 
-    consistent spacing between them.  */
+/* =========================================
+   ACCOUNT ERROR MESSAGES
+   ========================================= */
+
+.account-error {
+    padding: 10px 12px;
+    margin: 0 0 18px;
+
+    background-color: #F8DCDC;
+    color: #8B2525;
+
+    border: 1px solid #D99A9A;
+    border-radius: 4px;
+
+    font-size: 14px;
+    text-align: center;
+}
+
+/* =========================================
+   ACCOUNT FORM
+   ========================================= */
+
 .account-form {
     display: grid;
     gap: 18px;
 }
 
-/*  Group each label with its corresponding input and 
-    allow fields to shrink on smaller screens.  */
+/* Individual form fields */
 .account-field {
     display: grid;
     gap: 6px;
     min-width: 0;
 }
 
-/*  Make input labels readable.  */
+/* Form labels */
 .account-field label {
     color: var(--midnight-purple);
     font-size: 14px;
     font-weight: 600;
 }
 
-/*  Create consistent sized input fields using team's input colors.  */
+/* Form inputs */
 .account-field input {
     box-sizing: border-box;
     width: 100%;
@@ -152,21 +190,22 @@
                 box-shadow 0.2s ease;
 }
 
-/*  Distinguish placegolder text from user-entered text.  */
+/* Placeholder text */
 .account-field input::placeholder {
     color: var(--smoke);
 }
 
-/*  Highlight the selected input field to help user 
-    identify where they are typing.  */
+/* Input focus */
 .account-field input:focus {
     outline: none;
     border-color: var(--arcane-teal);
     box-shadow: 0 0 0 3px rgba(63, 208, 201, 0.3);
 }
 
-/*  Create a login button that matches the input dimensions 
-    and our team's color palette.  */
+/* =========================================
+   ACCOUNT BUTTON
+   ========================================= */
+
 .account-form button {
     box-sizing: border-box;
     width: 100%;
@@ -187,69 +226,39 @@
     transition: background-color 0.2s ease;
 }
 
-/*  Lightens the button when user hovers over it.  */
 .account-form button:hover {
     background-color: var(--sunbeam);
 }
 
-/*  Darkens the button when the user presses the button.  */
 .account-form button:active {
     background-color: var(--amber);
 }
 
-/*  Display a focus ring for the keyboard navigation.  */
 .account-form button:focus-visible {
     outline: 2px solid var(--parchment);
     outline-offset: 0;
     box-shadow: 0 0 0 4px var(--arcane-teal);
 }
 
-/*  Indicates that button is temporarily unavailable.  */
 .account-form button:disabled {
     background-color: var(--dusk-grey);
     color: var(--smoke);
     cursor: not-allowed;
 }
 
-/*  Helps identify which navigation tab is currently focused.  */
-.account-tabs a:focus-visible {
-    outline: 2px solid var(--midnight-purple);
-    outline-offset: 3px;
-}
+/* =========================================
+   WIZARD101 LOGO
+   ========================================= */
 
-/*  Adjust spacing and typography for smaller screens to keep
-    the login for readable and accessible.  */
-@media (max-width: 480px) {
+/* Display Wizard101 logo behind the first letter. */
 
-    /*  Reduce outer spacing for mobile.  */
-    .account-page {
-        padding: 24px 16px;
-    }
-
-    /*  Reduce card padding to give inputs more room.  */
-    .account-card {
-        padding: 24px;
-    }
-
-    /*  Scale down the heading for smaller screens.  */
-    .account-card h1 {
-        font-size: 1.6rem;
-    }
-
-    /*  Reduce tab text size to fit smaller displays.  */
-    .account-tabs a {
-        font-size: 14px;
-    }
-}
-
-/*  Display Wizard101 logo behind the first letter of Academy Login*/
 .magic-letter {
     position: relative;
     display: inline-block;
 }
 
-/* Position the logo slightly above and to
-   the left of the letter A. */
+/* Position the logo slightly above and to the left. */
+
 .magic-letter::before {
     content: "";
     position: absolute;
@@ -267,4 +276,167 @@
 
     mix-blend-mode: multiply;
     pointer-events: none;
+}
+
+/* =========================================
+   SCHOOL SELECTION
+   ========================================= */
+
+/* School selection container */
+
+.school-selection {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.school-selection legend {
+    padding: 0;
+    margin-bottom: 12px;
+
+    color: var(--midnight-purple);
+
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Arrange school choices in a row */
+
+.school-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Individual school choice */
+
+.school-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Hide default radio buttons */
+
+.school-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+/* Circular school buttons */
+
+.school-option span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    color: var(--midnight-purple);
+    font-size: 11px;
+    font-weight: 600;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Individual school colors */
+
+.magic-flame {
+    background-color: #E76F51;
+}
+
+.magic-frost {
+    background-color: #55B9E8;
+}
+
+.magic-storm {
+    background-color: #A68AE8;
+}
+
+.magic-nature {
+    background-color: #70C66B;
+}
+
+.magic-shadow {
+    background-color: #77758D;
+    color: white !important;
+}
+
+/* Hover effect */
+
+.school-option:hover span {
+    transform: scale(1.08);
+}
+
+/* Highlight selected school */
+
+.school-option input:checked + span {
+    box-shadow:
+        0 0 0 3px var(--parchment),
+        0 0 0 5px var(--enchanted-gold);
+
+    transform: scale(1.08);
+}
+
+/* Keyboard accessibility */
+
+.school-option input:focus-visible + span {
+    outline: 3px solid var(--arcane-teal);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    /* Reduce outer spacing */
+
+    .account-page {
+        padding: 24px 16px;
+    }
+
+    /* Reduce card padding */
+
+    .account-card {
+        padding: 24px;
+    }
+
+    /* Scale down heading */
+
+    .account-card h1 {
+        font-size: 1.6rem;
+    }
+
+    /* Adjust tabs */
+
+    .account-tabs a {
+        font-size: 14px;
+    }
+
+    /* Center school choices */
+
+    .school-options {
+        justify-content: center;
+    }
+
+    .school-option span {
+        width: 46px;
+        height: 46px;
+        font-size: 10px;
+    }
 }
