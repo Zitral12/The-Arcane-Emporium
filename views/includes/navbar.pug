@@ -44,5 +44,10 @@ header.navbar
   #nav-account.nav-account
     span.gems #{(user && user.gems != null ? user.gems : 0).toLocaleString()} Gems
     a(href='/payment') Cart (#{cartCount || 0})
-    a(href='/profile') Profile
-    a(href='/login') Log in
+
+    if user
+      a(href='/profile') Profile
+      form(action='/logout' method='POST')
+        button.logout-button(type='submit') Log Out
+    else
+      a(href='/login') Log in
