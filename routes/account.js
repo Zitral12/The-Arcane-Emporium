@@ -1,45 +1,139 @@
-// Import Express and initialize the account router.
+
 const express = require('express');
+const bcrypt = require('bcryptjs');
 const router = express.Router();
 
-// Display the login page when requested.
+const users = require('../data/user');
+
+// Display login page.
 router.get('/login', (req, res) => {
-    res.render('login', { title: 'Log in' });
-});
-
-// Simulate a successful login by redirecting
-// the user to their wizard profile.
-router.post('/login', (req, res) => {
-    res.redirect(303, '/profile');
-});
-
-// Display the registration page when users
-// select the Enroll tab.
-
-router.get('/register', (req, res) => {
-    res.render('register', {
-        title: 'Enroll at the Academy'
+    res.render('login', {
+        title: 'Log in',
+        error: ''
     });
 });
 
-// Process the registation form when the user clicks enroll
-router.post('/register', (req,res) => {
+// Process login.
+router.post('/login', async (req, res) => {
+    try {
+        const email = (req.body.email || '').trim().toLowerCase();
+        const password = req.body.password || '';
 
-    // Retrieve password fields from the submitted form
-    const { password, confirmPassword } = req.body;
+        const account = users.findByEmail(email);
 
-    // Check whether the passwords are missing or do not match
-    if (!password || password !== confirmPassword) {
-        return res.status(400).render('register', {
-            title: 'Enroll at the Academy',
-            error: 'Passwords do not match. Please try again.'
-        })
+        if (!account) {
+            return res.status(401).render('login', {
+                title: 'Log in',
+                error: 'Email or password is incorrect.'
+            });
+        }
+
+        const passwordMatches = await bcrypt.compare(
+            password,
+            account.password
+        );
+
+        if (!passwordMatches) {
+            return res.status(401).render('login', {
+                title: 'Log in',
+                error: 'Email or password is incorrect.'
+            });
+        }
+
+        req.session.userId = account.id;
+
+        res.redirect(303, '/profile');
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Something went wrong while logging in.');
     }
-
-    // Simulate successful registration and redirect to login
-    res.redirect(303, '/login');
-
 });
 
-// Export account routes for use in server.js.
+// Display registration page.
+router.get('/register', (req, res) => {
+    res.render('register', {
+        title: 'Enroll at the Academy',
+        error: ''
+    });
+});
+
+// Process registration.
+router.post('/register', async (req, res) => {
+    try {
+        const {
+            wizardName,
+            email,
+            password,
+            confirmPassword,
+            school
+        } = req.body;
+
+        const name = (wizardName || '').trim();
+        const normalizedEmail = (email || '').trim().toLowerCase();
+
+        if (!name || !normalizedEmail || !password || !school) {
+            return res.status(400).render('register', {
+                title: 'Enroll at the Academy',
+                error: 'Please complete all fields.'
+            });
+        }
+
+        if (password !== confirmPassword) {
+            return res.status(400).render('register', {
+                title: 'Enroll at the Academy',
+                error: 'Passwords do not match. Please try again.'
+            });
+        }
+
+        if (users.findByEmail(normalizedEmail)) {
+            return res.status(409).render('register', {
+                title: 'Enroll at the Academy',
+                error: 'An account with this email already exists.'
+            });
+        }
+
+        const allowedSchools = [
+            'Flame',
+            'Frost',
+            'Storm',
+            'Nature',
+            'Shadow'
+        ];
+
+        if (!allowedSchools.includes(school)) {
+            return res.status(400).render('register', {
+                title: 'Enroll at the Academy',
+                error: 'Please choose a valid school.'
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 12);
+
+        const account = users.createUser({
+            name,
+            email: normalizedEmail,
+            password: hashedPassword,
+            school
+        });
+
+        // Automatically log in the newly registered account.
+        req.session.userId = account.id;
+
+        res.redirect(303, '/profile');
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Something went wrong while creating your account.');
+    }
+});
+
+// Log out.
+router.post('/logout', (req, res, next) => {
+    req.session.destroy(error => {
+        if (error) return next(error);
+
+        res.clearCookie('connect.sid');
+        res.redirect('/');
+    });
+});
+
 module.exports = router;
