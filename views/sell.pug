@@ -77,11 +77,10 @@ block content
               p Quantity: #{listing.qty}
               p.price #{listing.price} Gems each
 
-              if listing.sellerId === 'you'
+              if listing.isOwner
                 form(action='/sell/simulate-sale' method='POST')
                   input(type='hidden' name='id' value=listing.id)
                   button(type='submit') Simulate Buyer Purchase
-
               else
                 form(action='/sell/buy' method='POST')
                   input(type='hidden' name='id' value=listing.id)
