@@ -1,3 +1,4 @@
+
 const express = require('express');
 const products = require('../data/products');
 const users = require('../data/user');
@@ -118,6 +119,9 @@ router.post('/sell/list', (req, res) => {
         return res.redirect('/sell?message=Unable to list item');
     }
 
+    // Save the updated inventory.
+    users.saveUser(user);
+
     marketplace.push({
         id: Date.now(),
         slug,
@@ -156,16 +160,22 @@ router.post('/sell/buy', (req, res) => {
         return res.redirect('/sell?message=Not enough Gems');
     }
 
+    // Deduct Gems and add the purchased items.
     user.gems -= total;
     addItem(user, listing.slug, listing.qty);
+
+    // Save the buyer's updated account.
+    users.saveUser(user);
 
     // Credit the seller if their account still exists.
     const seller = users.findById(listing.sellerId);
 
     if (seller) {
         seller.gems += total;
+        users.saveUser(seller);
     }
 
+    // Remove the purchased listing.
     const index = marketplace.findIndex(item => item.id === id);
     marketplace.splice(index, 1);
 
@@ -187,8 +197,13 @@ router.post('/sell/simulate-sale', (req, res) => {
         return res.redirect('/sell?message=Listing unavailable');
     }
 
+    // Credit Gems from the simulated sale.
     user.gems += listing.price * listing.qty;
 
+    // Save the updated Gems balance.
+    users.saveUser(user);
+
+    // Remove the sold listing.
     const index = marketplace.findIndex(item => item.id === id);
     marketplace.splice(index, 1);
 
@@ -222,12 +237,18 @@ router.post('/sell/trade', (req, res) => {
         return res.redirect('/sell?message=Trade unavailable');
     }
 
+    // Remove one offered item.
     if (!removeItem(user, offeredSlug, 1)) {
         return res.redirect('/sell?message=Trade unavailable');
     }
 
+    // Add the received listing items.
     addItem(user, listing.slug, listing.qty);
 
+    // Save the updated inventory.
+    users.saveUser(user);
+
+    // Remove the completed listing.
     const index = marketplace.findIndex(item => item.id === id);
     marketplace.splice(index, 1);
 

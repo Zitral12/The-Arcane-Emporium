@@ -1,61 +1,31 @@
 
 const express = require('express');
 const products = require('../data/products');
-const defaultUser = require('../data/user');
+const users = require('../data/user');
+const db = require('../data/database');
 
 const router = express.Router();
 
-const find = slug => products.find(p => p.slug === slug);
+// Find a product in the catalog.
+const find = slug => products.find(
+    product => product.slug === slug
+);
 
-const userOf = res => res.locals.user || defaultUser;
+// Read this user's cart from SQLite.
+function getLines(userId) {
+    const rows = db.prepare(`
+        SELECT product_slug, quantity
+        FROM cart_items
+        WHERE user_id = ?
+        ORDER BY id
+    `).all(userId);
 
-// Read cart items from the browser cookie.
-function getLines(req) {
-    const raw = (req.headers.cookie || '')
-        .split(';')
-        .map(c => c.trim())
-        .find(c => c.startsWith('cart='));
-
-    if (!raw) return [];
-
-    try {
-        return decodeURIComponent(raw.slice(5))
-            .split(',')
-            .map(pair => {
-                const [slug, qty] = pair.split(':');
-                const item = find(slug);
-
-                if (!item) return null;
-
-                return {
-                    item,
-                    qty: Math.min(
-                        Math.max(parseInt(qty, 10) || 1, 1),
-                        9
-                    )
-                };
-            })
-            .filter(Boolean);
-    } catch (error) {
-        return [];
-    }
-}
-
-// Save updated cart to the browser cookie.
-function saveLines(res, lines) {
-    if (!lines.length) {
-        return res.clearCookie('cart');
-    }
-
-    res.cookie(
-        'cart',
-        lines.map(l => l.item.slug + ':' + l.qty).join(','),
-        {
-            httpOnly: true,
-            sameSite: 'lax',
-            maxAge: 7 * 24 * 60 * 60 * 1000
-        }
-    );
+    return rows
+        .map(row => ({
+            item: find(row.product_slug),
+            qty: row.quantity
+        }))
+        .filter(line => line.item);
 }
 
 // Calculate the total number of products.
@@ -86,49 +56,68 @@ function addToInventory(user, slug, qty = 1) {
 
 // Make cart count available to every page.
 router.use((req, res, next) => {
-    const lines = getLines(req);
+    if (!req.user) {
+        res.locals.cartCount = 0;
+        return next();
+    }
+
+    const lines = getLines(req.user.id);
     res.locals.cartCount = countOf(lines);
+
     next();
 });
 
 // Display the payment/cart page.
-function show(res, lines, complete) {
+function show(res, user, lines, complete, error = '') {
     const total = totalOf(lines);
-    const currentUser = userOf(res);
 
     res.render('payment', {
         title: complete ? 'Trade complete' : 'Confirm trade',
         lines,
         total,
         complete,
-        user: currentUser,
+        user,
+        error,
         afterTrade: complete
-            ? currentUser.gems
-            : currentUser.gems - total
+            ? user.gems
+            : user.gems - total
     });
 }
 
 // Add a product to the cart.
 router.post('/payment/add', (req, res) => {
+    if (!req.user) {
+        return res.redirect('/login');
+    }
+
     const item = find(req.body.item);
 
     if (!item) {
         return res.status(404).send('Product not found.');
     }
 
-    const lines = getLines(req);
+    const existing = db.prepare(`
+        SELECT quantity
+        FROM cart_items
+        WHERE user_id = ? AND product_slug = ?
+    `).get(req.user.id, item.slug);
 
-    const existingLine = lines.find(
-        line => line.item.slug === item.slug
-    );
-
-    if (existingLine) {
-        existingLine.qty = Math.min(existingLine.qty + 1, 9);
+    if (existing) {
+        db.prepare(`
+            UPDATE cart_items
+            SET quantity = MIN(quantity + 1, 9)
+            WHERE user_id = ? AND product_slug = ?
+        `).run(req.user.id, item.slug);
     } else {
-        lines.push({ item, qty: 1 });
+        db.prepare(`
+            INSERT INTO cart_items (
+                user_id,
+                product_slug,
+                quantity
+            )
+            VALUES (?, ?, 1)
+        `).run(req.user.id, item.slug);
     }
-
-    saveLines(res, lines);
 
     // Return to the page where the product was added.
     let back = '/shop';
@@ -146,69 +135,109 @@ router.post('/payment/add', (req, res) => {
 
 // Increase, decrease, or completely remove a product.
 router.post('/payment/remove', (req, res) => {
-    const lines = getLines(req);
+    if (!req.user) {
+        return res.redirect('/login');
+    }
+
     const slug = req.body.item;
     const action = req.body.action;
 
-    const line = lines.find(
-        l => l.item.slug === slug
-    );
+    const line = db.prepare(`
+        SELECT quantity
+        FROM cart_items
+        WHERE user_id = ? AND product_slug = ?
+    `).get(req.user.id, slug);
 
     if (!line) {
         return res.redirect('/payment');
     }
 
     if (action === 'increase') {
-        line.qty = Math.min(line.qty + 1, 9);
+        db.prepare(`
+            UPDATE cart_items
+            SET quantity = MIN(quantity + 1, 9)
+            WHERE user_id = ? AND product_slug = ?
+        `).run(req.user.id, slug);
+
     } else if (action === 'decrease') {
-        line.qty -= 1;
+        if (line.quantity <= 1) {
+            db.prepare(`
+                DELETE FROM cart_items
+                WHERE user_id = ? AND product_slug = ?
+            `).run(req.user.id, slug);
+        } else {
+            db.prepare(`
+                UPDATE cart_items
+                SET quantity = quantity - 1
+                WHERE user_id = ? AND product_slug = ?
+            `).run(req.user.id, slug);
+        }
+
     } else if (action === 'remove') {
-        line.qty = 0;
+        db.prepare(`
+            DELETE FROM cart_items
+            WHERE user_id = ? AND product_slug = ?
+        `).run(req.user.id, slug);
     }
-
-    const updatedLines = lines.filter(l => l.qty > 0);
-
-    saveLines(res, updatedLines);
 
     res.redirect('/payment');
 });
 
 // Display the cart.
 router.get('/payment', (req, res) => {
-    show(res, getLines(req), false);
+    if (!req.user) {
+        return res.redirect('/login');
+    }
+
+    show(
+        res,
+        req.user,
+        getLines(req.user.id),
+        false
+    );
 });
 
 // Complete the mock trade.
 router.post('/payment', (req, res) => {
-    const lines = getLines(req);
+    if (!req.user) {
+        return res.redirect('/login');
+    }
+
+    const user = req.user;
+    const lines = getLines(user.id);
 
     if (!lines.length) {
         return res.redirect('/shop');
     }
 
     const total = totalOf(lines);
-    const currentUser = userOf(res);
 
-    if (currentUser.gems < total) {
-        return show(res, lines, false);
+    if (user.gems < total) {
+        return show(
+            res,
+            user,
+            lines,
+            false,
+            'You do not have enough Gems.'
+        );
     }
 
     // Deduct Gems.
-    currentUser.gems -= total;
+    user.gems -= total;
 
     // Add purchased items to inventory.
     lines.forEach(line => {
         addToInventory(
-            currentUser,
+            user,
             line.item.slug,
             line.qty
         );
     });
 
     // Record the completed order.
-    currentUser.orderHistory ||= [];
+    user.orderHistory ||= [];
 
-    currentUser.orderHistory.unshift({
+    user.orderHistory.unshift({
         date: new Date(),
         total: total,
         items: lines.map(line => ({
@@ -219,8 +248,15 @@ router.post('/payment', (req, res) => {
         }))
     });
 
-    // Clear the cart after successful checkout.
-    res.clearCookie('cart');
+    // Save the updated account data.
+    users.saveUser(user);
+
+    // Clear this user's cart after successful checkout.
+    db.prepare(`
+        DELETE FROM cart_items
+        WHERE user_id = ?
+    `).run(user.id);
+
     res.locals.cartCount = 0;
 
     // Display success without the old cart items.
@@ -229,8 +265,9 @@ router.post('/payment', (req, res) => {
         lines: [],
         total: 0,
         complete: true,
-        user: currentUser,
-        afterTrade: currentUser.gems
+        user,
+        error: '',
+        afterTrade: user.gems
     });
 });
 
